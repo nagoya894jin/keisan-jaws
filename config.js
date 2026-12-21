@@ -12,7 +12,7 @@
 export const config = {
   /* お問い合わせフォームの届け先（FormSubmit から届く、アドレスの代わりの文字列）
      ※このファイルは誰でも見られるので、メールアドレスそのものは書かないこと */
-  contactFormId: "",
+  contactFormId: "1580cac10673b147d3f6d727c9fa8a89",
 
   /* 案A：税金ページ（/tax/）  cta: はボタンの文字 */
   tax: [
