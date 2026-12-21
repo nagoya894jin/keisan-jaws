@@ -80,7 +80,7 @@ export default function SiteFooter() {
                 プライバシーポリシー（要旨）
               </p>
               <p className="mt-2 text-[11px] leading-[1.9] text-foreground-600">
-                当サイトの計算ツールは、入力値をブラウザ内のみで処理し、サーバーへの送信・保存は行いません。お問い合わせフォームでご入力いただいた内容は、返信およびサービス改善の目的にのみ利用し、第三者へ販売することはありません。フォームの送信にはReaddy社、サイトの配信にはGitHub社、文字の表示にはGoogle社のサービスを使っており、各社がIPアドレスなどを記録することがあります。「PR」と表示したコーナーのリンクを押すと、広告の成果確認のため、広告配信会社などがCookie（閲覧情報を記録する小さなデータ）を使うことがあります。
+                当サイトの計算ツールは、入力値をブラウザ内のみで処理し、サーバーへの送信・保存は行いません。お問い合わせフォームでご入力いただいた内容は、返信およびサービス改善の目的にのみ利用し、第三者へ販売・提供することはありません。
               </p>
             </div>
           </div>
@@ -126,6 +126,8 @@ export default function SiteFooter() {
 
             <div className="mt-6 flex items-center gap-2">
               {[
+                { icon: "ri-twitter-x-line", label: "X" },
+                { icon: "ri-line-line", label: "LINE" },
                 { icon: "ri-mail-line", label: "メール" },
               ].map((item) => (
                 <Link

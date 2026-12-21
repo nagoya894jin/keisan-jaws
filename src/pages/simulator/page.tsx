@@ -24,7 +24,7 @@ export default function TaxSimulatorPage() {
         <ToolPageHero
           eyebrow="確定申告・節税"
           icon="ri-file-text-line"
-          notice="2026年（令和8年）最新税制改正（基礎控除 最大104万円）対応済｜2026年12月更新"
+          notice="令和8年分 確定申告（基礎控除最大104万円）対応済｜2026年12月更新"
           title={
             <>
               副業の税金、払いすぎてない？

@@ -200,7 +200,7 @@ export function salaryTakeHome(
 }
 
 export const FILING_OPTIONS: { id: FilingType; label: string; note: string }[] = [
-  { id: "white", label: "白色申告（または未申請）", note: "特別控除はなし" },
-  { id: "blue10", label: "青色申告（10万円控除）", note: "簡易な帳簿でもOK" },
-  { id: "blue65", label: "青色申告（65万円控除）", note: "複式簿記＋e-Tax（電子申告）などが条件" },
+  { id: "white", label: "白色申告", note: "帳簿は簡易でOK。特別控除はなし" },
+  { id: "blue10", label: "青色申告（10万円控除）", note: "簡易な帳簿づけ＋確定申告書の提出" },
+  { id: "blue65", label: "青色申告（65万円控除）", note: "複式簿記＋e-Taxが条件" },
 ];

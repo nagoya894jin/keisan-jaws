@@ -25,7 +25,7 @@ export default function DxSimulatorPage() {
         <ToolPageHero
           eyebrow="法人DX・業務改善"
           icon="ri-building-2-line"
-          notice="補助金・電子帳簿保存の解説つき｜2026年12月更新"
+          notice="2026年最新版 労務・電帳法／インボイス実務対応｜2026年12月更新"
           title={
             <>
               紙・Excelの勤怠や経理、年間いくら損してる？

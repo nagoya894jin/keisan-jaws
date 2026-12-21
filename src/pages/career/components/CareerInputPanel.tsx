@@ -61,14 +61,14 @@ export default function CareerInputPanel({ input, onUpdate, onReset }: CareerInp
             <div className="min-w-0">
               <p className="text-[13px] font-bold text-foreground-900">年齢</p>
               <p className="mt-0.5 text-[11px] text-foreground-500">
-                40〜64歳は介護保険料が加算されます
+                40歳以上は介護保険料が加算されます
               </p>
             </div>
           </div>
           <div className="mt-2 grid grid-cols-2 gap-2">
             {[
               { value: false, label: "40歳未満", note: "介護保険料なし" },
-              { value: true, label: "40〜64歳", note: "介護保険料あり" },
+              { value: true, label: "40歳以上", note: "介護保険料あり" },
             ].map((option) => {
               const active = input.ageOver40 === option.value;
               return (

@@ -94,7 +94,7 @@ export default function InputPanel({
         {isEmployee ? (
           <SliderField
             label="本業の年収（額面）"
-            hint="源泉徴収票の「支払金額」を目安に"
+            hint="源泉徴収票の「支払金額」を目安にしてください"
             value={input.mainIncome}
             min={0}
             max={20000000}
@@ -218,7 +218,7 @@ export default function InputPanel({
                     配偶者控除あり
                   </p>
                   <p className="mt-0.5 text-[10.5px] leading-snug text-foreground-500">
-                    所得控除＋38万円。配偶者の年収が給与だけで136万円以下の場合
+                    所得控除が＋38万円されます
                   </p>
                 </div>
                 <button
@@ -244,7 +244,7 @@ export default function InputPanel({
                   16歳以上の扶養家族
                 </p>
                 <p className="mt-0.5 text-[10.5px] leading-snug text-foreground-500">
-                  1人につき＋38万円。15歳以下は対象外なので数えません
+                  1人につき38万円の控除を加えます
                 </p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {DEPENDENT_OPTIONS.map((count) => {

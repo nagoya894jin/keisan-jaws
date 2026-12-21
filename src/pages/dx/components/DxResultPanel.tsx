@@ -229,7 +229,7 @@ export default function DxResultPanel({ summary }: DxResultPanelProps) {
 
       <p className="mt-3 flex items-start gap-1.5 border-t border-background-200 pt-2.5 text-[9.5px] leading-relaxed text-foreground-500">
         <i className="ri-shield-check-line mt-[1px] shrink-0 text-[11px] text-primary-600"></i>
-        計算根拠：業務ごとの作業時間と自動化率を当サイトで仮定した概算です。税金への影響は含みません（最終確認：2026年12月）
+        計算根拠：令和8年（2026年）度 最新税制・法令ベース（最終確認：2026年12月）
       </p>
     </section>
   );

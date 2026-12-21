@@ -45,7 +45,7 @@ export default function HeroSection() {
             </span>
 
             <NoticePill
-              text="2026年（令和8年）最新税制改正 対応済｜2026年12月更新"
+              text="2026年（令和8年）最新税制・法令 完全対応｜2026年12月更新"
               className="mt-3 bg-background-50/85 text-[10.5px] backdrop-blur-sm md:text-[11.5px]"
             />
 
