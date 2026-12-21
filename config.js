@@ -191,6 +191,10 @@ export const config = {
     `<a href="https://px.a8.net/svt/ejp?a8mat=4BIW0C+6TW1MA+3SPO+BEUDPD" rel="nofollow">
 <img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=261221772413&wid=001&eno=01&mid=s00000017718069006000&mc=1"></a>
 <img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIW0C+6TW1MA+3SPO+BEUDPD" alt="">`,
+    // Misoca＝弥生の請求書作成サービス（A8.net、336×280）
+    `<a href="https://px.a8.net/svt/ejp?a8mat=4BIW0C+7JHOMQ+2ZJ4+68EPD" rel="nofollow">
+<img border="0" width="336" height="280" alt="" src="https://www22.a8.net/svt/bgt?aid=261221772456&wid=001&eno=01&mid=s00000013936001047000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BIW0C+7JHOMQ+2ZJ4+68EPD" alt="">`,
   ],
 
   /* 年収の壁ページ（/wall/） */
@@ -301,6 +305,10 @@ export const config = {
     `<a href="https://px.a8.net/svt/ejp?a8mat=4BIW06+9QOC36+3XCC+BYT9D" rel="nofollow">
 <img border="0" width="300" height="250" alt="" src="https://www29.a8.net/svt/bgt?aid=261221766589&wid=001&eno=01&mid=s00000018318002010000&mc=1"></a>
 <img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=4BIW06+9QOC36+3XCC+BYT9D" alt="">`,
+    // DMM株＝日本株・米国株・NISA（A8.net、300×250）
+    `<a href="https://px.a8.net/svt/ejp?a8mat=4BIW0C+8NDQ5U+1WP2+15P77L" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=261221772523&wid=001&eno=01&mid=s00000008903007004000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=4BIW0C+8NDQ5U+1WP2+15P77L" alt="">`,
   ],
 
   /* 失業保険ページ（/unemployment/） */
