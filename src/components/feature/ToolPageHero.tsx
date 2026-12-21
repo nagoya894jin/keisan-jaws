@@ -33,7 +33,6 @@ export default function ToolPageHero({
       {/* トップページと同じスクロール連動アニメーション背景 */}
       <div className="absolute inset-0">
         <img
- onError={(e) => { e.currentTarget.style.visibility = "hidden"; }}
           src="https://readdy.ai/api/search-image?query=Minimal%20bright%20abstract%20background%20with%20soft%20white%20and%20pale%20silver%20gradients%2C%20subtle%20deep%20navy%20geometric%20lines%20and%20faint%20emerald%20green%20accents%2C%20thin%20translucent%20grid%20pattern%2C%20clean%20modern%20editorial%20fintech%20aesthetic%2C%20airy%20high%20key%20lighting%2C%20lots%20of%20empty%20space%2C%20no%20text&width=1600&height=900&seq=keisanjaws-tool-hero-01&orientation=landscape"
           alt="計算JAWS シミュレーターの背景"
           title="計算JAWS 無料 シミュレーター 背景"

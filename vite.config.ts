@@ -71,7 +71,7 @@ export default defineConfig({
   ],
   base,
   build: {
-    sourcemap: false,
+    sourcemap: true,
     outDir: 'out',
   },
   resolve: {

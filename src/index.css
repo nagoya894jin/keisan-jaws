@@ -128,6 +128,33 @@ dd {
   pointer-events: none;
 }
 
+/* ---- 働き損ゾーンの警告色（オレンジ系） ---- */
+.warn-surface {
+  background-color: oklch(0.977 0.036 82);
+}
+
+.warn-line {
+  border-color: oklch(0.871 0.092 71);
+}
+
+.warn-ink {
+  color: oklch(0.522 0.135 48);
+}
+
+.warn-chip {
+  background-color: oklch(0.938 0.072 82);
+  color: oklch(0.472 0.128 44);
+}
+
+.warn-bar {
+  background-color: oklch(0.735 0.152 58);
+}
+
+.warn-dot {
+  background-color: oklch(0.735 0.152 58 / 0.14);
+  color: oklch(0.522 0.135 48);
+}
+
 /* ---- Range slider ---- */
 .range-slider {
   -webkit-appearance: none;
@@ -179,14 +206,7 @@ dd {
 }
 
 .range-slider:focus-visible {
-  outline: 2px solid oklch(var(--primary-500));
-  outline-offset: 2px;
-  border-radius: 6px;
-}
-
-.range-slider:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
+  outline: none;
 }
 
 /* ---- Reveal on scroll ---- */

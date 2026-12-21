@@ -1,9 +1,12 @@
 import { Link } from "react-router-dom";
 
 const TOOLS = [
-  { label: "税金＆青色申告 節税シミュレーター", href: "/tax/" },
-  { label: "転職後の手取り リアル比較", href: "/salary/" },
-  { label: "バックオフィスDX 試算ツール", href: "/dx/" },
+  { label: "税金＆青色申告 節税シミュレーター", href: "/tax-simulator" },
+  { label: "転職後の手取り リアル比較", href: "/career-simulator" },
+  { label: "年収の壁 手取り＆働き損チェッカー", href: "/wall" },
+  { label: "iDeCo・新NISA 節税＆資産シミュレーター", href: "/ideco-nisa" },
+  { label: "失業保険 もらえる総額 計算機", href: "/unemployment" },
+  { label: "バックオフィスDX 試算ツール", href: "/dx-simulator" },
 ];
 
 export default function SiteFooter() {
@@ -26,7 +29,7 @@ export default function SiteFooter() {
               </span>
             </Link>
             <p className="mt-4 max-w-sm text-[11.5px] leading-[1.9] text-foreground-600">
-              めんどくさいお金と業務の計算を、30秒でスッキリ。税金・手取り・法人DXの「知りたい数字」を、登録なし・完全無料で試せるツール集です。
+              めんどくさいお金と業務の計算を、30秒でスッキリ。税金・手取り・年収の壁・資産形成・法人DXの「知りたい数字」を、登録なし・完全無料で試せるツール集です。
             </p>
 
             <div id="operator" className="mt-6 scroll-mt-24 rounded-lg border border-background-300/80 bg-background-50 p-4">

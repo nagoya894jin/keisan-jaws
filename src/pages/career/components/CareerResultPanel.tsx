@@ -244,12 +244,12 @@ export default function CareerResultPanel({ summary }: CareerResultPanelProps) {
 
       <p className="mt-3 flex items-start gap-1.5 text-[10px] leading-relaxed text-foreground-500">
         <i className="ri-information-line mt-[1px] text-sm text-foreground-400"></i>
-        概算です。給与所得控除・基礎控除・社会保険料（健康保険・介護保険・厚生年金・雇用保険の本人負担分）を簡易的に見積もっています。協会けんぽの全国平均料率・独身の場合で計算しており、扶養状況・加入する健康保険・お住まいの自治体・みなし残業の有無などで実際の金額は変わります。
+        概算です。給与所得控除・基礎控除・社会保険料（健康保険・介護保険・厚生年金・雇用保険の本人負担分）を簡易的に見積もっています。扶養状況・お住まいの自治体・みなし残業の有無などで実際の金額は変わります。
       </p>
 
       <p className="mt-3 flex items-start gap-1.5 border-t border-background-200 pt-2.5 text-[9.5px] leading-relaxed text-foreground-500">
         <i className="ri-shield-check-line mt-[1px] shrink-0 text-[11px] text-primary-600"></i>
-        計算根拠：令和8年分の所得税・令和9年度の住民税・令和8年度の保険料率（最終確認：2026年12月）
+        計算根拠：令和8年（2026年）度 最新税制・法令ベース（最終確認：2026年12月）
       </p>
     </section>
   );

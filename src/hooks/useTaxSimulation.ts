@@ -15,11 +15,7 @@ export function useTaxSimulation() {
   const [input, setInput] = useState<SimInput>(INITIAL_INPUT);
 
   const update = useCallback((patch: Partial<SimInput>) => {
-    setInput((prev) => {
-      const next = { ...prev, ...patch };
-      // 経費は売上額まで
-      return { ...next, expenses: Math.min(next.expenses, next.sideRevenue) };
-    });
+    setInput((prev) => ({ ...prev, ...patch }));
   }, []);
 
   const setWorkStyle = useCallback(
@@ -35,7 +31,7 @@ export function useTaxSimulation() {
   const autoFillExpenses = useCallback(() => {
     setInput((prev) => ({
       ...prev,
-      expenses: Math.round((prev.sideRevenue * 0.3) / 1000) * 1000,
+      expenses: Math.round((prev.sideRevenue * 0.3) / 10000) * 10000,
     }));
   }, []);
 
@@ -49,13 +45,12 @@ export function useTaxSimulation() {
     [input],
   );
 
-  const alreadyBlue65 = input.filing === "blue65";
-  // 節税額＝税金（所得税＋住民税）の差。すでに65万円控除なら白色申告との差
   const savings = Math.max(
     0,
-    (alreadyBlue65 ? whiteResult : currentResult).totalTax - blue65Result.totalTax,
+    Math.round(blue65Result.takeHome - currentResult.takeHome),
   );
   const taxDiff = Math.max(0, whiteResult.totalTax - blue65Result.totalTax);
+  const alreadyBlue65 = input.filing === "blue65";
   const hasPersonalSettings = input.hasSpouse || input.dependents > 0;
 
   return {

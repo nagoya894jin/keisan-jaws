@@ -108,32 +108,34 @@ export function useDxSimulation() {
   const summary = useMemo<DxSummary>(() => {
     const active = DX_TASKS.filter((task) => input.tasks.includes(task.id));
 
-    const round1 = (n: number) => Math.round(n * 10) / 10;
     const raw = active.map((task) => {
-      const hours = task.perStaffHours * input.staff + task.perEmployeeHours * input.employees;
-      return { task, hours, saved: hours * task.reduction };
-    });
-
-    // 丸めは最後に1回だけ行い、年間の時間と金額がずれないようにする
-    const hours = raw.reduce((sum, item) => sum + item.hours, 0);
-    const saved = raw.reduce((sum, item) => sum + item.saved, 0);
-
-    return {
-      monthlyHours: round1(hours),
-      annualHours: Math.round(hours * 12),
-      savedMonthlyHours: round1(saved),
-      savedAnnualHours: Math.round(saved * 12),
-      savedCostAnnual: Math.round(saved * 12 * input.hourlyRate),
-      savedCostMonthly: Math.round(saved * input.hourlyRate),
-      remainingMonthlyHours: round1(hours - saved),
-      reductionRate: hours > 0 ? Math.round((saved / hours) * 100) : 0,
-      breakdown: raw.map(({ task, hours: h, saved: sv }) => ({
+      const monthlyHours =
+        task.perStaffHours * input.staff + task.perEmployeeHours * input.employees;
+      return {
         id: task.id,
         label: task.label,
-        monthlyHours: round1(h),
-        savedMonthlyHours: round1(sv),
+        monthlyHours: Math.round(monthlyHours * 10) / 10,
+        savedMonthlyHours: Math.round(monthlyHours * task.reduction * 10) / 10,
         ratio: task.reduction,
-      })),
+      };
+    });
+
+    const monthlyHours = Math.round(raw.reduce((sum, item) => sum + item.monthlyHours, 0));
+    const savedMonthlyHours = Math.round(
+      raw.reduce((sum, item) => sum + item.savedMonthlyHours, 0),
+    );
+
+    return {
+      monthlyHours,
+      annualHours: monthlyHours * 12,
+      savedMonthlyHours,
+      savedAnnualHours: savedMonthlyHours * 12,
+      savedCostAnnual: savedMonthlyHours * 12 * input.hourlyRate,
+      savedCostMonthly: savedMonthlyHours * input.hourlyRate,
+      remainingMonthlyHours: Math.max(0, monthlyHours - savedMonthlyHours),
+      reductionRate:
+        monthlyHours > 0 ? Math.round((savedMonthlyHours / monthlyHours) * 100) : 0,
+      breakdown: raw,
     };
   }, [input]);
 

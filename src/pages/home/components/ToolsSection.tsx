@@ -29,7 +29,7 @@ export default function ToolsSection() {
         <div className="mt-7 grid grid-cols-1 gap-4 md:mt-9 md:gap-5 lg:grid-cols-12">
           {tools.map((tool, index) => {
             const isWide = tool.layout === "wide";
-            const span = isWide ? "lg:col-span-12" : index === 0 ? "lg:col-span-7" : "lg:col-span-5";
+            const span = isWide ? "lg:col-span-12" : "lg:col-span-6";
 
             return (
               <Reveal key={tool.id} delay={index * 90} className={span}>
@@ -46,7 +46,6 @@ export default function ToolsSection() {
                     }`}
                   >
                     <img
- onError={(e) => { e.currentTarget.style.visibility = "hidden"; }}
                       src={tool.image}
                       alt={`${tool.title}のイメージ`}
                       title={`${tool.title} 計算JAWS`}
@@ -70,7 +69,7 @@ export default function ToolsSection() {
                         </h3>
                       </div>
                       <span className="num hidden shrink-0 font-heading text-2xl font-black text-background-300 sm:block">
-                        0{index + 1}
+                        {String(index + 1).padStart(2, "0")}
                       </span>
                     </div>
 

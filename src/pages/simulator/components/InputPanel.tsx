@@ -23,14 +23,6 @@ const TABS: { id: WorkStyle; label: string; icon: string }[] = [
 
 const DEPENDENT_OPTIONS = [0, 1, 2, 3, 4, 5];
 
-const range = (from: number, to: number, step: number) => {
-  const list: number[] = [];
-  for (let v = from; v <= to; v += step) list.push(v * 10000);
-  return list;
-};
-// 副業でよく使う300万円までは5万円きざみ、それ以上は粗くする
-const SALES_STOPS = [...range(0, 300, 5), ...range(310, 1000, 10), ...range(1050, 3000, 50)];
-
 export default function InputPanel({
   input,
   onUpdate,
@@ -91,26 +83,27 @@ export default function InputPanel({
 
       {/* スライダー群 */}
       <div className="mt-6 space-y-6">
-        {isEmployee ? (
-          <SliderField
-            label="本業の年収（額面）"
-            hint="源泉徴収票の「支払金額」を目安にしてください"
-            value={input.mainIncome}
-            min={0}
-            max={20000000}
-            step={100000}
-            onChange={(v) => onUpdate({ mainIncome: v })}
-          />
-        ) : null}
+        <SliderField
+          label={isEmployee ? "本業の年収（額面）" : "本業の年間売上"}
+          hint={
+            isEmployee
+              ? "源泉徴収票の「支払金額」を目安にしてください"
+              : "年間の請求額ベースで入力してください"
+          }
+          value={input.mainIncome}
+          min={0}
+          max={20000000}
+          step={100000}
+          onChange={(v) => onUpdate({ mainIncome: v })}
+        />
 
         <SliderField
-          label={isEmployee ? "副業の年間売上" : "事業の年間売上"}
+          label={isEmployee ? "副業の年間売上" : "追加案件の年間売上"}
           hint="経費を差し引く前の金額です"
           value={input.sideRevenue}
           min={0}
-          max={30000000}
+          max={10000000}
           step={50000}
-          stops={SALES_STOPS}
           onChange={(v) => onUpdate({ sideRevenue: v })}
         />
 
@@ -119,14 +112,14 @@ export default function InputPanel({
           hint="PC・通信費・書籍・家賃按分など"
           value={input.expenses}
           min={0}
-          max={input.sideRevenue}
-          step={input.sideRevenue > 5000000 ? 100000 : 10000}
+          max={5000000}
+          step={10000}
           onChange={(v) => onUpdate({ expenses: v })}
           action={
             <button
               type="button"
               onClick={onAutoExpenses}
-              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-primary-200 bg-primary-50 px-3 py-1.5 text-[11px] font-bold text-primary-700 transition-colors hover:bg-primary-100 whitespace-nowrap"
+              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-primary-200 bg-primary-50 px-2 py-[3px] text-[10px] font-bold text-primary-700 transition-colors hover:bg-primary-100 whitespace-nowrap"
             >
               <i className="ri-magic-line text-[11px]"></i>
               売上の30%を自動入力
@@ -146,7 +139,7 @@ export default function InputPanel({
             return (
               <label
                 key={option.id}
-                className={`flex cursor-pointer items-start gap-2.5 rounded-md border px-3 py-2.5 transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary-400 ${
+                className={`flex cursor-pointer items-start gap-2.5 rounded-md border px-3 py-2.5 transition-colors ${
                   active
                     ? "border-primary-400 bg-primary-50"
                     : "border-transparent bg-background-50 hover:border-background-300"
@@ -210,7 +203,7 @@ export default function InputPanel({
             advancedOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
           }`}
         >
-          <div className="overflow-hidden" inert={!advancedOpen}>
+          <div className="overflow-hidden">
             <div className="space-y-3 border-t border-background-200 px-3.5 py-3.5">
               <div className="flex items-start justify-between gap-3 rounded-md bg-background-50 px-3 py-2.5">
                 <div className="min-w-0">
@@ -255,7 +248,7 @@ export default function InputPanel({
                         type="button"
                         onClick={() => onUpdate({ dependents: count })}
                         aria-pressed={active}
-                        className={`num flex h-10 w-10 cursor-pointer items-center justify-center rounded-md text-[12px] font-bold transition-colors ${
+                        className={`num flex h-8 w-8 cursor-pointer items-center justify-center rounded-md text-[12px] font-bold transition-colors ${
                           active
                             ? "bg-foreground-900 text-background-50"
                             : "border border-background-300 bg-background-50 text-foreground-700 hover:border-foreground-300"
