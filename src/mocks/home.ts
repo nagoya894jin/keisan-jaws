@@ -11,8 +11,7 @@ export const tools = [
     href: "/tax/",
     cta: "今すぐ計算する",
     icon: "ri-file-text-line",
-    image:
-      "https://readdy.ai/api/search-image?query=Clean%20modern%203D%20illustration%20of%20a%20stack%20of%20tax%20return%20documents%20with%20a%20blue%20calculator%20and%20one%20large%20golden%20yen%20coin%2C%20deep%20navy%20papers%20with%20light%20blue%20text%20lines%2C%20a%20small%20emerald%20green%20accent%20bar%2C%20plain%20very%20light%20silver%20background%2C%20soft%20studio%20lighting%2C%20clearly%20recognizable%20finance%20objects%20centered%2C%20generous%20empty%20space%2C%20no%20text&width=900&height=640&seq=jaws-tool-tax-01&orientation=landscape&nocache=true",
+    image: `${import.meta.env.BASE_URL}images/tax.jpg`,
   },
   {
     id: "career",
@@ -26,8 +25,7 @@ export const tools = [
     href: "/salary/",
     cta: "今すぐ計算する",
     icon: "ri-arrow-left-right-line",
-    image:
-      "https://readdy.ai/api/search-image?query=Clean%20modern%203D%20illustration%20comparing%20two%20salary%20columns%2C%20a%20shorter%20deep%20navy%20column%20and%20a%20taller%20bright%20blue%20column%20with%20an%20emerald%20green%20upward%20arrow%20and%20a%20small%20golden%20yen%20coin%2C%20plain%20very%20light%20silver%20background%2C%20soft%20shadows%2C%20clearly%20recognizable%20salary%20growth%20concept%2C%20centered%20composition%2C%20generous%20empty%20space%2C%20no%20text&width=900&height=640&seq=jaws-tool-career-02&orientation=landscape&nocache=true",
+    image: `${import.meta.env.BASE_URL}images/career.jpg`,
   },
   {
     id: "dx",
@@ -41,8 +39,7 @@ export const tools = [
     href: "/dx/",
     cta: "今すぐ計算する",
     icon: "ri-building-2-line",
-    image:
-      "https://readdy.ai/api/search-image?query=Clean%20modern%203D%20illustration%20of%20an%20office%20desk%20being%20automated%2C%20a%20small%20laptop%20with%20a%20gear%20icon%2C%20a%20round%20clock%20face%20and%20an%20emerald%20green%20arrow%20looping%20around%20them%2C%20deep%20navy%20and%20bright%20blue%20tones%2C%20plain%20very%20light%20silver%20background%2C%20soft%20studio%20shadows%2C%20clearly%20recognizable%20business%20automation%20concept%2C%20airy%20composition%2C%20no%20text&width=900&height=640&seq=jaws-tool-dx-03&orientation=landscape&nocache=true",
+    image: `${import.meta.env.BASE_URL}images/dx.jpg`,
   },
   {
     id: "wall",
@@ -56,8 +53,7 @@ export const tools = [
     href: "/wall/",
     cta: "今すぐチェックする",
     icon: "ri-barricade-line",
-    image:
-      "https://readdy.ai/api/search-image?query=Clean%20modern%203D%20illustration%20of%20a%20low%20light%20grey%20wall%20with%20a%20large%20golden%20yen%20coin%20balanced%20on%20the%20top%20edge%2C%20a%20small%20emerald%20green%20upward%20arrow%20beside%20it%2C%20deep%20navy%20and%20light%20blue%20accents%2C%20plain%20very%20light%20silver%20background%2C%20soft%20studio%20lighting%2C%20clearly%20recognizable%20income%20threshold%20concept%2C%20centered%20composition%2C%20generous%20empty%20space%2C%20no%20text&width=900&height=640&seq=jaws-tool-wall-04&orientation=landscape",
+    image: `${import.meta.env.BASE_URL}images/wall.jpg`,
   },
   {
     id: "ideco-nisa",
@@ -71,8 +67,7 @@ export const tools = [
     href: "/ideco-nisa/",
     cta: "今すぐ試算する",
     icon: "ri-plant-line",
-    image:
-      "https://readdy.ai/api/search-image?query=Clean%20modern%203D%20illustration%20of%20a%20small%20green%20seedling%20growing%20from%20a%20stack%20of%20golden%20yen%20coins%2C%20a%20few%20more%20coin%20stacks%20of%20increasing%20height%20beside%20it%2C%20deep%20navy%20and%20bright%20blue%20accents%2C%20plain%20very%20light%20silver%20background%2C%20soft%20studio%20shadows%2C%20clearly%20recognizable%20long%20term%20investing%20concept%2C%20airy%20centered%20composition%2C%20no%20text&width=900&height=640&seq=jaws-tool-ideco-05&orientation=landscape",
+    image: `${import.meta.env.BASE_URL}images/ideco-nisa.jpg`,
   },
   {
     id: "unemployment",
