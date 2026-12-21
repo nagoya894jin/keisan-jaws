@@ -21,9 +21,9 @@ const build = (title, desc, url) => html
   .replace(/\s*<meta name="google-site-verification"[^>]*>/, "")
   .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
   .replace(/(name="description"\s+content=")[^"]*/, `$1${desc}`)
-  .replace(/((?:property="og|name="twitter):title"\s+content=")[^"]*/g, `$1${title}`)
-  .replace(/((?:property="og|name="twitter):description"\s+content=")[^"]*/g, `$1${desc}`)
-  .replace(/(rel="canonical" href=")[^"]*/, `$1${url}`);
+  .replace(/(property="og:title"\s+content=")[^"]*/g, `$1${title}`)
+  .replace(/(property="og:description"\s+content=")[^"]*/g, `$1${desc}`)
+  .replace(/(rel="canonical" href="|property="og:url" content=")[^"]*/g, `$1${url}`);
 for (const [path, [title, desc]] of Object.entries(pages)) {
   mkdirSync(`out/${path}`, { recursive: true });
   writeFileSync(`out/${path}/index.html`, build(title, desc, `${SITE}${path}/`));
