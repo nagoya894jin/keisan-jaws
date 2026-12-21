@@ -63,6 +63,18 @@ export const config = {
     },
   ],
 
+  /* 税金ページのバナー広告（A8.netのタグを、そのまま ` ` の間へ貼る） */
+  taxBanners: [
+    // マネーフォワード クラウド確定申告（A8.net、300×250）
+    `<a href="https://px.a8.net/svt/ejp?a8mat=4BIW06+402X6A+4JGQ+BYLJL" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=261221766242&wid=001&eno=01&mid=s00000021185002009000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BIW06+402X6A+4JGQ+BYLJL" alt="">`,
+    // やよいの青色申告 オンライン（A8.net、300×250）
+    `<a href="https://px.a8.net/svt/ejp?a8mat=4BIW06+49LUUQ+35XE+661TT" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www25.a8.net/svt/bgt?aid=261221766258&wid=001&eno=01&mid=s00000014765001036000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BIW06+49LUUQ+35XE+661TT" alt="">`,
+  ],
+
   /* 案B：転職ページ（/salary/）  cta: はボタンの文字 */
   salary: [
     {
@@ -111,6 +123,9 @@ export const config = {
       highlight: false,
     },
   ],
+
+  /* 転職ページのバナー広告（A8.netのタグを、そのまま ` ` の間へ貼る） */
+  salaryBanners: [],
 
   /* 案C：法人DXページ（/dx/）  cta: はボタンの文字 */
   dx: [
@@ -161,6 +176,9 @@ export const config = {
     },
   ],
 
+  /* 法人DXページのバナー広告（A8.netのタグを、そのまま ` ` の間へ貼る） */
+  dxBanners: [],
+
   /* 年収の壁ページ（/wall/） */
   wall: [
     {
@@ -209,6 +227,9 @@ export const config = {
       highlight: false,
     },
   ],
+
+  /* 年収の壁ページのバナー広告（A8.netのタグを、そのまま ` ` の間へ貼る） */
+  wallBanners: [],
 
   /* iDeCo・新NISAページ（/ideco-nisa/） */
   nisa: [
@@ -301,4 +322,7 @@ export const config = {
       highlight: false,
     },
   ],
+
+  /* 失業保険ページのバナー広告（A8.netのタグを、そのまま ` ` の間へ貼る） */
+  unemploymentBanners: [],
 };
