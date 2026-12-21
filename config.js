@@ -186,7 +186,12 @@ export const config = {
   ],
 
   /* 法人DXページのバナー広告（A8.netのタグを、そのまま ` ` の間へ貼る） */
-  dxBanners: [],
+  dxBanners: [
+    // KANBEI SIGN＝電子契約（A8.net、300×250）
+    `<a href="https://px.a8.net/svt/ejp?a8mat=4BIW0C+6TW1MA+3SPO+BEUDPD" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=261221772413&wid=001&eno=01&mid=s00000017718069006000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIW0C+6TW1MA+3SPO+BEUDPD" alt="">`,
+  ],
 
   /* 年収の壁ページ（/wall/） */
   wall: [
