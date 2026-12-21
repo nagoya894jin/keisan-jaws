@@ -11,15 +11,15 @@ const routes: RouteObject[] = [
     element: <HomePage />,
   },
   {
-    path: "/tax-simulator",
+    path: "/tax",
     element: <TaxSimulatorPage />,
   },
   {
-    path: "/career-simulator",
+    path: "/salary",
     element: <CareerSimulatorPage />,
   },
   {
-    path: "/dx-simulator",
+    path: "/dx",
     element: <DxSimulatorPage />,
   },
   {

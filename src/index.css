@@ -179,7 +179,14 @@ dd {
 }
 
 .range-slider:focus-visible {
-  outline: none;
+  outline: 2px solid oklch(var(--primary-500));
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.range-slider:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 /* ---- Reveal on scroll ---- */

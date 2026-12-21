@@ -14,12 +14,12 @@ export default function GuideSection() {
               知っておきたい青色申告の基礎
             </h2>
             <p className="mt-2 text-[12.5px] leading-relaxed text-foreground-600">
-              むずかしく見える制度も、ポイントは3つだけ。仕組みを押さえるだけで、節税の判断がぐっと早くなります。
+              むずかしく見える制度も、ポイントは4つだけ。仕組みを押さえるだけで、節税の判断がぐっと早くなります。
             </p>
           </div>
         </Reveal>
 
-        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
+        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
           {guideCards.map((card, index) => (
             <Reveal key={card.title} delay={index * 90}>
               <article className="h-full rounded-lg border border-background-300/70 bg-background-100 p-4 md:p-5">

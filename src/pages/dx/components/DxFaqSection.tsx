@@ -64,8 +64,9 @@ export default function DxFaqSection() {
                         ></i>
                       </button>
                       <div
+                        inert={!open}
                         className={`overflow-hidden transition-all duration-300 ease-out ${
-                          open ? "max-h-80 opacity-100" : "max-h-0 opacity-0"
+                          open ? "max-h-[600px] opacity-100" : "max-h-0 opacity-0"
                         }`}
                       >
                         <p className="border-t border-background-200 px-4 py-3 pl-12 text-[11.5px] leading-[1.9] text-foreground-600">

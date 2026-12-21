@@ -56,14 +56,14 @@ export default function CareerGuideSection() {
           </div>
           <div className="flex flex-col gap-2 sm:flex-row">
             <Link
-              to="/tax-simulator"
+              to="/tax/"
               className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md bg-primary-500 px-4 py-2.5 text-[12px] font-bold text-background-50 transition-colors hover:bg-primary-600 whitespace-nowrap"
             >
               <i className="ri-file-text-line text-sm"></i>
               税金シミュレーター
             </Link>
             <Link
-              to="/dx-simulator"
+              to="/dx/"
               className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md border border-foreground-200 bg-background-50 px-4 py-2.5 text-[12px] font-bold text-foreground-900 transition-colors hover:bg-background-100 whitespace-nowrap"
             >
               <i className="ri-building-2-line text-sm"></i>

@@ -15,6 +15,7 @@ export default function HeroSection() {
         {/* Fallback still image (also shown while frames are being prepared) */}
         <div className="absolute inset-0">
           <img
+ onError={(e) => { e.currentTarget.style.visibility = "hidden"; }}
             src="https://readdy.ai/api/search-image?query=Minimal%20bright%20abstract%20background%20with%20soft%20white%20and%20pale%20silver%20gradients%2C%20faint%20deep%20navy%20and%20emerald%20green%20geometric%20shapes%20floating%20lightly%2C%20thin%20blue%20grid%20lines%2C%20clean%20modern%20fintech%20editorial%20aesthetic%2C%20large%20empty%20center%20space%2C%20airy%20and%20high%20key%20lighting%2C%20no%20text&width=1600&height=900&seq=keisanjaws-hero-01&orientation=landscape"
             alt="計算JAWS 無料シミュレーターの背景"
             title="計算JAWS 無料 税金 手取り DX シミュレーター"
@@ -44,7 +45,7 @@ export default function HeroSection() {
             </span>
 
             <NoticePill
-              text="2026年（令和8年）最新税制・法令 完全対応｜2026年12月更新"
+              text="2026年（令和8年）最新税制改正 対応済｜2026年12月更新"
               className="mt-3 bg-background-50/85 text-[10.5px] backdrop-blur-sm md:text-[11.5px]"
             />
 
@@ -71,7 +72,7 @@ export default function HeroSection() {
                 <i className="ri-arrow-down-line text-base"></i>
               </a>
               <Link
-                to="/tax-simulator"
+                to="/tax/"
                 className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-md border border-foreground-200 bg-background-50/85 px-6 py-3.5 text-sm font-bold text-foreground-800 backdrop-blur-sm transition-colors hover:border-foreground-300 hover:bg-background-100 whitespace-nowrap"
               >
                 <i className="ri-file-text-line text-base text-primary-600"></i>

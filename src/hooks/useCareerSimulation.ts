@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from "react";
-import { incomeTaxOf, salaryIncomeDeduction } from "@/utils/tax";
+import { salaryTakeHome } from "@/utils/tax";
 
 export type BonusMonths = 0 | 2 | 4;
 
@@ -41,21 +41,6 @@ const INITIAL_INPUT: CareerInput = {
   bonusMonths: 0,
 };
 
-const BASIC_DEDUCTION = 480000;
-const RECONSTRUCTION_RATE = 1.021;
-
-/** 社会保険料の料率（本人負担分の目安） */
-const HEALTH_RATE = 0.0495;
-const CARE_RATE = 0.008; // 40歳以上のみ（介護保険料）
-const PENSION_RATE = 0.0915;
-const EMPLOYMENT_RATE = 0.006;
-
-/** 標準報酬の上限（賞与の割合で保険料が変わるポイント） */
-const PENSION_MONTHLY_CAP = 650000;
-const PENSION_BONUS_CAP = 1500000;
-const HEALTH_MONTHLY_CAP = 1390000;
-const HEALTH_BONUS_CAP = 5730000;
-
 function buildBreakdown(
   gross: number,
   bonusMonths: BonusMonths,
@@ -67,25 +52,13 @@ function buildBreakdown(
   const bonusTotal = monthlySalary * bonusMonths;
   const bonusPerPayment = bonusCount > 0 ? bonusTotal / bonusCount : 0;
 
-  const healthRate = HEALTH_RATE + (ageOver40 ? CARE_RATE : 0);
-  const healthBase =
-    Math.min(monthlySalary, HEALTH_MONTHLY_CAP) * 12 +
-    Math.min(bonusPerPayment, HEALTH_BONUS_CAP) * bonusCount;
-  const pensionBase =
-    Math.min(monthlySalary, PENSION_MONTHLY_CAP) * 12 +
-    Math.min(bonusPerPayment, PENSION_BONUS_CAP) * bonusCount;
-
-  const socialInsurance = Math.round(
-    healthBase * healthRate + pensionBase * PENSION_RATE + gross * EMPLOYMENT_RATE,
+  const { socialInsurance, incomeTax, residentTax, takeHome } = salaryTakeHome(
+    gross,
+    monthlySalary,
+    bonusPerPayment,
+    bonusCount,
+    ageOver40,
   );
-
-  const taxable = Math.max(
-    0,
-    gross - salaryIncomeDeduction(gross) - socialInsurance - BASIC_DEDUCTION,
-  );
-  const incomeTax = Math.round(incomeTaxOf(taxable) * RECONSTRUCTION_RATE);
-  const residentTax = Math.round(taxable * 0.1 + 5000);
-  const takeHome = Math.max(0, Math.round(gross - socialInsurance - incomeTax - residentTax));
 
   return {
     gross,

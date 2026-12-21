@@ -6,9 +6,9 @@ export const tools = [
     audience: "副業・フリーランス",
     title: "税金＆青色申告 節税シミュレーター",
     description:
-      "本業の年収と副業の売上を入れるだけ。白色申告と青色申告（65万円控除）の手取り差を、その場で概算できます。",
+      "本業の年収と副業の売上を入れるだけ。白色申告と青色申告（65万円控除）の税金の差を、その場で概算できます。",
     points: ["手取り額と税金合計", "白色 vs 青色の比較", "年間の節税額"],
-    href: "/tax-simulator",
+    href: "/tax/",
     cta: "今すぐ計算する",
     icon: "ri-file-text-line",
     image:
@@ -23,7 +23,7 @@ export const tools = [
     description:
       "提示年収が上がっても、手取りは思ったほど増えないことも。現在と転職後の年収を並べて、手取りベースで比較できます。",
     points: ["手取りの差額（月額も）", "所得税・住民税の内訳", "5年間の累計差"],
-    href: "/career-simulator",
+    href: "/salary/",
     cta: "今すぐ計算する",
     icon: "ri-arrow-left-right-line",
     image:
@@ -36,9 +36,9 @@ export const tools = [
     audience: "中小企業向け",
     title: "バックオフィスDX ムダ時間＆コスト試算ツール",
     description:
-      "経理・請求書・勤怠などの手作業を、いま何時間・いくら使っているのか。ツール導入でどれだけ戻ってくるかを試算します。",
-    points: ["年間のムダ時間", "削減できる人件費", "投資回収までの月数"],
-    href: "/dx-simulator",
+      "経理・請求書・勤怠などの手作業を、いま何時間・いくら使っているのか。クラウド化でどれだけ戻ってくるかを試算します。",
+    points: ["年間のムダ時間", "削減できる人件費", "業務ごとの内訳"],
+    href: "/dx/",
     cta: "今すぐ計算する",
     icon: "ri-building-2-line",
     image:
