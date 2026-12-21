@@ -259,6 +259,15 @@ export const config = {
     },
   ],
 
+  /* iDeCo・新NISAページのバナー広告（カードの下に表示）
+     A8.netの広告タグを、1文字も変えずに ` ` の間へ貼る。[ ] の中を空にすると表示されない */
+  nisaBanners: [
+    // 松井証券 iDeCo（A8.net、300×250）
+    `<a href="https://px.a8.net/svt/ejp?a8mat=4BIW06+9QOC36+3XCC+BYT9D" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www29.a8.net/svt/bgt?aid=261221766589&wid=001&eno=01&mid=s00000018318002010000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=4BIW06+9QOC36+3XCC+BYT9D" alt="">`,
+  ],
+
   /* 失業保険ページ（/unemployment/） */
   unemployment: [
     {

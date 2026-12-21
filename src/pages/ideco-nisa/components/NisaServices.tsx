@@ -1,3 +1,4 @@
+import AdBanners from "@/components/feature/AdBanners";
 import Reveal from "@/components/base/Reveal";
 import { config } from "../../../../config.js";
 import { formatMan } from "@/utils/tax";
@@ -102,6 +103,8 @@ export default function NisaServices({ annualSaving, totalValue }: NisaServicesP
             </Reveal>
           ))}
         </div>
+
+        <AdBanners tags={config.nisaBanners} />
 
         <p className="mt-4 text-[10px] leading-relaxed text-foreground-500">
           ※ 各サービスの手数料・商品内容は公開情報をもとにした参考情報です。最新の条件は必ず公式サイトでご確認ください。当サイトは各社の紹介により報酬を受け取る場合があります。投資には元本割れの可能性があります。
