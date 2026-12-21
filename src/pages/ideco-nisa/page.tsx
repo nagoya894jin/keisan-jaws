@@ -95,8 +95,8 @@ export default function NisaSimulatorPage() {
           footerTitle="税金の全体像も確認したい方へ"
           footerBody="確定申告や手取りのシミュレーターと合わせて使うと、手取りベースで考えやすくなります。"
           footerLinks={[
-            { to: "/tax-simulator", label: "税金シミュレーター", icon: "ri-file-text-line" },
-            { to: "/career-simulator", label: "手取り比較", icon: "ri-arrow-left-right-line" },
+            { to: "/tax/", label: "税金シミュレーター", icon: "ri-file-text-line" },
+            { to: "/salary/", label: "手取り比較", icon: "ri-arrow-left-right-line" },
           ]}
         />
 

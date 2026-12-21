@@ -1,12 +1,12 @@
 import { Link } from "react-router-dom";
 
 const TOOLS = [
-  { label: "税金＆青色申告 節税シミュレーター", href: "/tax-simulator" },
-  { label: "転職後の手取り リアル比較", href: "/career-simulator" },
-  { label: "年収の壁 手取り＆働き損チェッカー", href: "/wall" },
-  { label: "iDeCo・新NISA 節税＆資産シミュレーター", href: "/ideco-nisa" },
-  { label: "失業保険 もらえる総額 計算機", href: "/unemployment" },
-  { label: "バックオフィスDX 試算ツール", href: "/dx-simulator" },
+  { label: "税金＆青色申告 節税シミュレーター", href: "/tax/" },
+  { label: "転職後の手取り リアル比較", href: "/salary/" },
+  { label: "年収の壁 手取り＆働き損チェッカー", href: "/wall/" },
+  { label: "iDeCo・新NISA 節税＆資産シミュレーター", href: "/ideco-nisa/" },
+  { label: "失業保険 もらえる総額 計算機", href: "/unemployment/" },
+  { label: "バックオフィスDX 試算ツール", href: "/dx/" },
 ];
 
 export default function SiteFooter() {

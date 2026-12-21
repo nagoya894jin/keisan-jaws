@@ -2,12 +2,12 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
 const NAV_ITEMS = [
-  { label: "確定申告", sub: "税金＆節税", href: "/tax-simulator", icon: "ri-file-text-line" },
-  { label: "転職手取り", sub: "年収リアル比較", href: "/career-simulator", icon: "ri-arrow-left-right-line" },
-  { label: "年収の壁", sub: "扶養・働き損", href: "/wall", icon: "ri-barricade-line" },
-  { label: "iDeCo・NISA", sub: "節税・資産形成", href: "/ideco-nisa", icon: "ri-plant-line" },
-  { label: "失業保険", sub: "給付総額", href: "/unemployment", icon: "ri-hand-coin-line" },
-  { label: "法人DX", sub: "業務改善", href: "/dx-simulator", icon: "ri-building-2-line" },
+  { label: "確定申告", sub: "税金＆節税", href: "/tax/", icon: "ri-file-text-line" },
+  { label: "転職手取り", sub: "年収リアル比較", href: "/salary/", icon: "ri-arrow-left-right-line" },
+  { label: "年収の壁", sub: "扶養・働き損", href: "/wall/", icon: "ri-barricade-line" },
+  { label: "iDeCo・NISA", sub: "節税・資産形成", href: "/ideco-nisa/", icon: "ri-plant-line" },
+  { label: "失業保険", sub: "給付総額", href: "/unemployment/", icon: "ri-hand-coin-line" },
+  { label: "法人DX", sub: "業務改善", href: "/dx/", icon: "ri-building-2-line" },
 ];
 
 export default function SiteHeader() {
@@ -52,7 +52,7 @@ export default function SiteHeader() {
 
           <div className="hidden items-center gap-1 lg:flex">
             {NAV_ITEMS.map((item) => {
-              const active = location.pathname === item.href;
+              const active = `${location.pathname.replace(/\/$/, "")}/` === item.href;
               return (
                 <Link
                   key={item.href}
@@ -72,7 +72,7 @@ export default function SiteHeader() {
 
           <div className="hidden items-center gap-2 xl:flex">
             <Link
-              to="/tax-simulator"
+              to="/tax/"
               className="inline-flex items-center gap-1.5 rounded-md bg-primary-500 px-4 py-2.5 text-[13px] font-bold text-background-50 transition-colors hover:bg-primary-600 cursor-pointer whitespace-nowrap"
             >
               無料で計算する
@@ -83,7 +83,7 @@ export default function SiteHeader() {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            aria-label="メニューを開く"
+            aria-label={open ? "メニューを閉じる" : "メニューを開く"}
             aria-expanded={open}
             className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-background-300/70 text-foreground-900 hover:bg-background-200 lg:hidden"
           >
@@ -111,7 +111,7 @@ export default function SiteHeader() {
               </Link>
             ))}
             <Link
-              to="/tax-simulator"
+              to="/tax/"
               onClick={() => setOpen(false)}
               className="mt-3 flex items-center justify-center gap-1.5 rounded-md bg-primary-500 px-4 py-3 text-sm font-bold text-background-50 cursor-pointer whitespace-nowrap"
             >

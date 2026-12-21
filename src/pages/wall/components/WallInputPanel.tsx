@@ -10,7 +10,6 @@ interface WallInputPanelProps {
   onReset: () => void;
 }
 
-const formatIncome = (value: number) => formatMan(value);
 const formatSpouse = (value: number) =>
   value === 0 ? "収入なし（専業）" : formatMan(value);
 
@@ -47,8 +46,6 @@ export default function WallInputPanel({ input, onUpdate, onReset }: WallInputPa
           min={500000}
           max={2500000}
           step={50000}
-          formatValue={formatIncome}
-          formatBound={formatIncome}
           onChange={(v) => onUpdate({ annualIncome: v })}
         />
 
@@ -124,8 +121,6 @@ export default function WallInputPanel({ input, onUpdate, onReset }: WallInputPa
                 min={0}
                 max={12000000}
                 step={500000}
-                formatValue={formatSpouse}
-                formatBound={formatMan}
                 onChange={(v) => onUpdate({ spouseIncome: v })}
               />
               <p className="mt-2 text-[10px] leading-relaxed text-foreground-500">

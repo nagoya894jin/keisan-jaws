@@ -1,6 +1,6 @@
 import SliderField from "@/components/base/SliderField";
 import { formatMan, formatYen } from "@/utils/tax";
-import { IDECO_LIMITS, WORKER_OPTIONS } from "@/hooks/useNisaSimulation";
+import { IDECO_LIMITS, NISA_LIFETIME, WORKER_OPTIONS } from "@/hooks/useNisaSimulation";
 import type { NisaInput, WorkerType } from "@/hooks/useNisaSimulation";
 
 interface NisaInputPanelProps {
@@ -9,8 +9,6 @@ interface NisaInputPanelProps {
   onReset: () => void;
 }
 
-const formatAge = (value: number) => `${value}歳`;
-const formatRate = (value: number) => `${value.toFixed(1)}%`;
 
 export default function NisaInputPanel({ input, onUpdate, onReset }: NisaInputPanelProps) {
   const years = Math.max(1, 60 - input.age);
@@ -47,8 +45,8 @@ export default function NisaInputPanel({ input, onUpdate, onReset }: NisaInputPa
           min={20}
           max={59}
           step={1}
-          formatValue={formatAge}
-          formatBound={formatAge}
+          unit="歳"
+          scale={1}
           onChange={(v) => onUpdate({ age: v })}
         />
 
@@ -103,7 +101,7 @@ export default function NisaInputPanel({ input, onUpdate, onReset }: NisaInputPa
           hint="掛金は全額が所得控除になります"
           value={input.idecoMonthly}
           min={0}
-          max={68000}
+          max={idecoLimit}
           step={1000}
           action={
             <span className="num text-[10px] font-bold text-accent-700">
@@ -142,8 +140,9 @@ export default function NisaInputPanel({ input, onUpdate, onReset }: NisaInputPa
           min={1}
           max={7}
           step={0.5}
-          formatValue={formatRate}
-          formatBound={formatRate}
+          unit="%"
+          scale={1}
+          decimals={1}
           onChange={(v) => onUpdate({ returnRate: v })}
         />
       </div>
@@ -156,7 +155,7 @@ export default function NisaInputPanel({ input, onUpdate, onReset }: NisaInputPa
           </p>
         </div>
         <p className="num mt-1 text-[10.5px] text-foreground-500">
-          60歳まで {years}年間 ／ 元本合計 {formatMan(monthlyTotal * 12 * years)}
+          60歳まで {years}年間 ／ 元本合計 {formatMan(input.idecoMonthly * 12 * years + Math.min(input.nisaMonthly * 12 * years, NISA_LIFETIME))}
         </p>
       </div>
 

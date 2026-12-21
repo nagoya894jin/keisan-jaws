@@ -59,6 +59,7 @@ export default function SimulatorSection({ sim }: SimulatorSectionProps) {
               blue65Result={blue65Result}
               savings={savings}
               alreadyBlue65={alreadyBlue65}
+              isEmployee={input.workStyle === "employee"}
             />
           </div>
         </div>

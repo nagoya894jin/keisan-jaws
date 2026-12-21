@@ -95,8 +95,8 @@ export default function WallSimulatorPage() {
           footerTitle="世帯全体の手取りも一緒に確認したい方へ"
           footerBody="扶養を外れたときの税金と、法人側のコストは別のツールで試算できます。"
           footerLinks={[
-            { to: "/tax-simulator", label: "税金シミュレーター", icon: "ri-file-text-line" },
-            { to: "/dx-simulator", label: "法人DX 試算ツール", icon: "ri-building-2-line" },
+            { to: "/tax/", label: "税金シミュレーター", icon: "ri-file-text-line" },
+            { to: "/dx/", label: "法人DX 試算ツール", icon: "ri-building-2-line" },
           ]}
         />
 

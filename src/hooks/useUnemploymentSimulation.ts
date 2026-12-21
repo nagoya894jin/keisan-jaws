@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 
-export type AgeBand = "under30" | "age30" | "age45" | "age60";
+export type AgeBand = "under30" | "age30" | "age35" | "age45" | "age60";
 export type InsuredBand = "under1" | "oneToFive" | "fiveToTen" | "tenToTwenty" | "over20";
 export type LeaveReason = "self" | "company";
 
@@ -31,7 +31,8 @@ export interface UnemploymentSummary {
 
 export const AGE_BAND_LABEL: Record<AgeBand, string> = {
   under30: "29歳以下",
-  age30: "30〜44歳",
+  age30: "30〜34歳",
+  age35: "35〜44歳",
   age45: "45〜59歳",
   age60: "60〜64歳",
 };
@@ -56,24 +57,30 @@ const INITIAL_INPUT: UnemploymentInput = {
   reason: "self",
 };
 
-/** 基本手当日額の上限（年齢区分別の目安） */
-const DAILY_CAP: Record<AgeBand, number> = {
-  under30: 7095,
-  age30: 7880,
-  age45: 8710,
-  age60: 7424,
+/** 基本手当日額の上限（令和8年8月1日から） */
+export const DAILY_CAP: Record<AgeBand, number> = {
+  under30: 7450,
+  age30: 8270,
+  age35: 8270,
+  age45: 9110,
+  age60: 7830,
 };
 
-const MIN_DAILY = 2300;
+const MIN_DAILY = 2562;
 
-/** 賃金日額に応じた給付率（50〜80%） */
-function benefitRateOf(dailyWage: number): number {
-  if (dailyWage <= 5010) return 0.8;
-  if (dailyWage <= 12330) {
-    return 0.8 - (0.3 * (dailyWage - 5010)) / (12330 - 5010);
+/** 基本手当日額（上限をかける前。令和8年8月1日からの計算式） */
+export function rawBenefitOf(w: number, ageBand: AgeBand): number {
+  if (w < 5480) return w * 0.8;
+  if (ageBand === "age60") {
+    if (w > 12120) return w * 0.45;
+    return Math.min(0.8 * w - 0.35 * ((w - 5480) / 6640) * w, 0.05 * w + 4848);
   }
-  return 0.5;
+  if (w > 13490) return w * 0.5;
+  return 0.8 * w - 0.3 * ((w - 5480) / 8010) * w;
 }
+
+/** 再就職手当の計算に使う日額の上限 */
+const REEMPLOYMENT_CAP = { under60: 6745, age60: 5454 };
 
 const SELF_DAYS: Record<InsuredBand, number> = {
   under1: 0,
@@ -83,38 +90,23 @@ const SELF_DAYS: Record<InsuredBand, number> = {
   over20: 150,
 };
 
+/** 会社都合（特定受給資格者）の所定給付日数 */
+const days = (a: number, b: number, c: number, d: number, e: number): Record<InsuredBand, number> => ({
+  under1: a,
+  oneToFive: b,
+  fiveToTen: c,
+  tenToTwenty: d,
+  over20: e,
+});
 const COMPANY_DAYS: Record<AgeBand, Record<InsuredBand, number>> = {
-  under30: {
-    under1: 90,
-    oneToFive: 90,
-    fiveToTen: 120,
-    tenToTwenty: 180,
-    over20: 240,
-  },
-  age30: {
-    under1: 90,
-    oneToFive: 90,
-    fiveToTen: 150,
-    tenToTwenty: 180,
-    over20: 240,
-  },
-  age45: {
-    under1: 90,
-    oneToFive: 90,
-    fiveToTen: 180,
-    tenToTwenty: 240,
-    over20: 270,
-  },
-  age60: {
-    under1: 90,
-    oneToFive: 90,
-    fiveToTen: 150,
-    tenToTwenty: 180,
-    over20: 210,
-  },
+  under30: days(90, 90, 120, 180, 180), // 30歳未満で20年以上は制度上の区分なし
+  age30: days(90, 120, 180, 210, 240),
+  age35: days(90, 150, 180, 240, 270),
+  age45: days(90, 180, 240, 270, 330),
+  age60: days(90, 150, 180, 210, 240),
 };
 
-function benefitDaysOf(
+export function benefitDaysOf(
   ageBand: AgeBand,
   insuredBand: InsuredBand,
   reason: LeaveReason,
@@ -134,15 +126,15 @@ export function useUnemploymentSimulation() {
 
   const summary = useMemo<UnemploymentSummary>(() => {
     const dailyWage = Math.round(input.monthlyWage / 30);
-    const rawRate = benefitRateOf(dailyWage);
-    const rawBenefit = dailyWage * rawRate;
+    const rawBenefit = rawBenefitOf(dailyWage, input.ageBand);
+    const rawRate = rawBenefit / dailyWage;
     const cap = DAILY_CAP[input.ageBand];
     const capped = rawBenefit > cap;
-    const dailyBenefit = Math.max(MIN_DAILY, Math.round(Math.min(rawBenefit, cap)));
+    const dailyBenefit = Math.max(MIN_DAILY, Math.floor(Math.min(rawBenefit, cap)));
 
     const benefitDays = benefitDaysOf(input.ageBand, input.insuredBand, input.reason);
     const waitingDays = 7;
-    const restrictionDays = input.reason === "self" ? 60 : 0;
+    const restrictionDays = input.reason === "self" ? 30 : 0;
     const meetsRequirement = benefitDays > 0;
     const totalBenefit = meetsRequirement ? dailyBenefit * benefitDays : 0;
 
@@ -157,7 +149,12 @@ export function useUnemploymentSimulation() {
       restrictionDays,
       totalPeriodDays: waitingDays + restrictionDays + benefitDays,
       reemploymentAllowance: meetsRequirement
-        ? Math.round(totalBenefit * 0.7 * 0.6)
+        ? // 給付日数を3分の2残して就職した場合（支給率70%）
+          Math.floor(
+            Math.min(dailyBenefit, REEMPLOYMENT_CAP[input.ageBand === "age60" ? "age60" : "under60"]) *
+              Math.ceil((benefitDays * 2) / 3) *
+              0.7,
+          )
         : 0,
       meetsRequirement,
       capped,

@@ -3,6 +3,7 @@ import OptionToggle from "@/pages/wall/components/OptionToggle";
 import { formatMan, formatYen } from "@/utils/tax";
 import {
   AGE_BAND_LABEL,
+  DAILY_CAP,
   INSURED_BAND_LABEL,
   type AgeBand,
   type InsuredBand,
@@ -19,14 +20,7 @@ interface UnemploymentInputPanelProps {
 const AGE_OPTIONS = (Object.keys(AGE_BAND_LABEL) as AgeBand[]).map((value) => ({
   value,
   label: AGE_BAND_LABEL[value],
-  note:
-    value === "under30"
-      ? "上限額 7,095円"
-      : value === "age30"
-        ? "上限額 7,880円"
-        : value === "age45"
-          ? "上限額 8,710円"
-          : "上限額 7,424円",
+  note: `上限額 ${formatYen(DAILY_CAP[value])}`,
 }));
 
 const INSURED_OPTIONS = (Object.keys(INSURED_BAND_LABEL) as InsuredBand[]).map((value) => ({
@@ -45,7 +39,7 @@ const INSURED_OPTIONS = (Object.keys(INSURED_BAND_LABEL) as InsuredBand[]).map((
 }));
 
 const REASON_OPTIONS: { value: LeaveReason; label: string; note: string }[] = [
-  { value: "self", label: "自己都合", note: "給付制限 2か月" },
+  { value: "self", label: "自己都合", note: "給付制限 1か月" },
   { value: "company", label: "会社都合", note: "制限なし・日数多め" },
 ];
 
@@ -94,8 +88,6 @@ export default function UnemploymentInputPanel({
           min={150000}
           max={600000}
           step={10000}
-          formatValue={formatMan}
-          formatBound={formatMan}
           onChange={(v) => onUpdate({ monthlyWage: v })}
         />
 

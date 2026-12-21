@@ -141,7 +141,7 @@ export default function UnemploymentResultPanel({ summary }: UnemploymentResultP
           <li className="flex items-start justify-between gap-2">
             <span className="flex items-start gap-1.5 text-[10.5px] leading-relaxed text-foreground-600">
               <span className="mt-[5px] h-2 w-2 shrink-0 rounded-full bg-secondary-400"></span>
-              給付制限（{reasonLabel}／{restrictionDays > 0 ? "原則2か月" : "なし"}）
+              給付制限（{reasonLabel}／{restrictionDays > 0 ? "原則1か月" : "なし"}）
             </span>
             <span className="num shrink-0 text-[10.5px] font-bold text-foreground-800">
               {restrictionDays > 0 ? `${restrictionDays}日` : "なし"}

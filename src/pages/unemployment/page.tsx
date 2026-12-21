@@ -95,8 +95,8 @@ export default function UnemploymentSimulatorPage() {
           footerTitle="退職後の手取りも確認したい方へ"
           footerBody="再就職後の手取りや、扶養内での働き方もあわせて試算できます。"
           footerLinks={[
-            { to: "/career-simulator", label: "手取り比較", icon: "ri-arrow-left-right-line" },
-            { to: "/wall", label: "年収の壁チェッカー", icon: "ri-barricade-line" },
+            { to: "/salary/", label: "手取り比較", icon: "ri-arrow-left-right-line" },
+            { to: "/wall/", label: "年収の壁チェッカー", icon: "ri-barricade-line" },
           ]}
         />
 

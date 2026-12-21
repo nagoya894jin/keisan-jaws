@@ -10,6 +10,7 @@ export default function NisaResultPanel({ input, summary }: NisaResultPanelProps
   const {
     years,
     marginalRate,
+    residentRate,
     annualSaving,
     cumulativeSaving,
     idecoPrincipal,
@@ -70,7 +71,7 @@ export default function NisaResultPanel({ input, summary }: NisaResultPanelProps
               年間 {formatYen(annualSaving)} ／ {years}年間の累計
             </p>
             <p className="num mt-0.5 text-[10.5px] text-foreground-600">
-              適用される所得税率 {(marginalRate * 100).toFixed(0)}% ＋ 住民税10%
+              適用される所得税率 {(marginalRate * 100).toFixed(0)}% ＋ 住民税{(residentRate * 100).toFixed(0)}%
             </p>
           </div>
         </div>
@@ -89,7 +90,7 @@ export default function NisaResultPanel({ input, summary }: NisaResultPanelProps
             {formatYen(annualSaving)}
           </p>
           <p className="num mt-1.5 text-[10.5px] text-foreground-500">
-            年 {formatMan(idecoPrincipal / years)} の掛金 × {(marginalRate * 100 + 10).toFixed(0)}%
+            年 {formatMan(idecoPrincipal / years)} の掛金 × {((marginalRate + residentRate) * 100).toFixed(0)}%
           </p>
         </div>
 

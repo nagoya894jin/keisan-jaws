@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from "react";
-import { incomeTaxOf, salaryIncomeDeduction } from "@/utils/tax";
+import { calcTaxes, salaryIncomeDeduction } from "@/utils/tax";
 
 export interface WallInput {
   /** 現在の見込み年収（円） */
@@ -66,57 +66,51 @@ const INITIAL_INPUT: WallInput = {
   spouseIncome: 0,
 };
 
-const BASIC_DEDUCTION = 480000;
-const RESIDENT_BASIC = 430000;
-const RECONSTRUCTION_RATE = 1.021;
 const SOCIAL_RATE = 0.15;
-const STUDENT_DEDUCTION = 270000;
-const SPOUSE_DEDUCTION = 380000;
-const WALL_106 = 1060000;
 const WALL_130 = 1300000;
 const TREND_STEP = 10000;
+const MAN = 10000;
 
-function spouseDeductionOf(spouseIncome: number): number {
-  if (spouseIncome <= 0) return 0;
-  if (spouseIncome >= 2010000) return 0;
-  if (spouseIncome <= 1030000) return SPOUSE_DEDUCTION;
-  const ratio = (spouseIncome - 1030000) / (2010000 - 1030000);
-  return Math.max(0, Math.round((SPOUSE_DEDUCTION * (1 - ratio)) / 10000) * 10000);
+/**
+ * 配偶者控除・配偶者特別控除（令和8年分。本人の合計所得900万円以下の場合）
+ * 左から、配偶者の合計所得の上限／所得税の控除額／住民税の控除額（万円）
+ */
+const SPOUSE_TABLE = [
+  [95, 38, 33], [100, 36, 33], [105, 31, 31], [110, 26, 26], [115, 21, 21],
+  [120, 16, 16], [125, 11, 11], [130, 6, 6], [133, 3, 3],
+];
+
+function spouseDeductionOf(spouseGross: number) {
+  // 0円は「未入力」として扱う
+  if (spouseGross <= 0) return { income: 0, resident: 0, gap: 0 };
+  const income = spouseGross - salaryIncomeDeduction(spouseGross);
+  const row = SPOUSE_TABLE.find(([limit]) => income <= limit * MAN);
+  if (!row) return { income: 0, resident: 0, gap: 0 };
+  return {
+    income: row[1] * MAN,
+    resident: row[2] * MAN,
+    // 調整控除に使う差額（配偶者控除にあたる場合）
+    gap: income <= 62 * MAN ? 5 * MAN : 0,
+  };
 }
 
-function calcTakeHome(
+export function calcTakeHome(
   gross: number,
   insured: boolean,
   isStudent: boolean,
   spouseIncome: number,
 ): WallTakeHome {
-  const spouseDeduction = spouseDeductionOf(spouseIncome);
-  const studentDeduction = isStudent ? STUDENT_DEDUCTION : 0;
-  const employmentDeduction = salaryIncomeDeduction(gross);
+  const total = gross - salaryIncomeDeduction(gross);
+  const spouse = spouseDeductionOf(spouseIncome);
+  // 勤労学生控除：合計所得89万円以下（給与だけなら年収163万円以下）
+  const student = isStudent && total <= 89 * MAN;
   const socialInsurance = insured ? Math.round(gross * SOCIAL_RATE) : 0;
-
-  const taxable = Math.max(
-    0,
-    gross -
-      employmentDeduction -
-      BASIC_DEDUCTION -
-      socialInsurance -
-      studentDeduction -
-      spouseDeduction,
-  );
-  const residentTaxable = Math.max(
-    0,
-    gross -
-      employmentDeduction -
-      RESIDENT_BASIC -
-      socialInsurance -
-      studentDeduction -
-      spouseDeduction,
-  );
-
-  const incomeTax = Math.round(incomeTaxOf(taxable) * RECONSTRUCTION_RATE);
-  const residentTax = gross > 1000000 ? Math.round(residentTaxable * 0.1 + 5000) : 0;
-  const takeHome = Math.max(0, Math.round(gross - socialInsurance - incomeTax - residentTax));
+  const { incomeTax, residentTax } = calcTaxes(total, socialInsurance, false, 0, {
+    income: spouse.income + (student ? 27 * MAN : 0),
+    resident: spouse.resident + (student ? 26 * MAN : 0),
+    gap: spouse.gap + (student ? 1 * MAN : 0),
+  });
+  const takeHome = gross - socialInsurance - incomeTax - residentTax;
 
   return {
     gross,
@@ -129,27 +123,24 @@ function calcTakeHome(
   };
 }
 
-function isInsured(gross: number, input: WallInput): boolean {
-  if (input.isStudent) {
-    // 学生は106万円の加入要件から外れるため、130万円の扶養判定のみ
-    return gross >= WALL_130;
-  }
-  if (input.largeCompany && input.overTwentyHours && gross >= WALL_106) return true;
-  return gross >= WALL_130;
+/**
+ * 週20時間以上・51人以上・学生以外は、年収にかかわらず社会保険に加入する
+ * （月額8.8万円＝106万円の要件は2026年10月1日に撤廃）
+ */
+const insuredByHours = (input: WallInput) =>
+  !input.isStudent && input.largeCompany && input.overTwentyHours;
+
+export function isInsured(gross: number, input: WallInput): boolean {
+  return insuredByHours(input) || gross >= WALL_130;
 }
 
-function applicableWallOf(input: WallInput): number {
-  if (input.isStudent) return WALL_130;
-  if (input.largeCompany && input.overTwentyHours) return WALL_106;
-  return WALL_130;
-}
-
+/** 住民税119万円・社会保険130万円・所得税178万円の節目 */
 const WALL_ROWS: { wall: number; label: string; description: string }[] = [
-  { wall: 1000000, label: "100万円", description: "住民税がかかり始める目安" },
-  { wall: 1030000, label: "103万円", description: "所得税の扶養から外れるライン" },
-  { wall: 1060000, label: "106万円", description: "51人以上の職場・週20時間以上で社会保険" },
+  { wall: 1000000, label: "100万円", description: "比較用" },
+  { wall: 1190000, label: "119万円", description: "超えると住民税がかかり始める目安" },
   { wall: 1300000, label: "130万円", description: "社会保険の扶養から外れるライン" },
-  { wall: 1500000, label: "150万円", description: "配偶者特別控除が減り始めるライン" },
+  { wall: 1500000, label: "150万円", description: "比較用" },
+  { wall: 1780000, label: "178万円", description: "超えると所得税がかかり始めるライン" },
 ];
 
 export function useWallSimulation() {
@@ -166,8 +157,9 @@ export function useWallSimulation() {
     const insured = isInsured(gross, input);
     const current = calcTakeHome(gross, insured, input.isStudent, input.spouseIncome);
 
-    const applicableWall = applicableWallOf(input);
-    const wallLabel = applicableWall === WALL_106 ? "106万円" : "130万円";
+    const byHours = insuredByHours(input);
+    const applicableWall = WALL_130;
+    const wallLabel = byHours ? "週20時間" : "130万円";
 
     const before = calcTakeHome(
       applicableWall - TREND_STEP,
@@ -185,18 +177,11 @@ export function useWallSimulation() {
     const gapToWall = applicableWall - gross;
 
     let status: WallStatus = "safe";
-    if (gross >= applicableWall) status = "insured";
+    if (insured) status = "insured";
     else if (lossAmount > 0) status = "warning";
 
     const levels = Array.from(
-      new Set([
-        WALL_ROWS[0].wall,
-        WALL_ROWS[1].wall,
-        WALL_106,
-        WALL_130,
-        WALL_ROWS[4].wall,
-        gross,
-      ]),
+      new Set([...WALL_ROWS.map((row) => row.wall), gross]),
     ).sort((a, b) => a - b);
 
     const trend: WallTrendRow[] = levels.map((level) => {
@@ -229,7 +214,7 @@ export function useWallSimulation() {
       after,
       trend,
       walls,
-      spouseDeduction: spouseDeductionOf(input.spouseIncome),
+      spouseDeduction: spouseDeductionOf(input.spouseIncome).income,
       taxTotal: current.incomeTax + current.residentTax,
     };
   }, [input]);

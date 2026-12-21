@@ -46,6 +46,7 @@ export default function ToolsSection() {
                     }`}
                   >
                     <img
+ onError={(e) => { e.currentTarget.style.visibility = "hidden"; }}
                       src={tool.image}
                       alt={`${tool.title}のイメージ`}
                       title={`${tool.title} 計算JAWS`}

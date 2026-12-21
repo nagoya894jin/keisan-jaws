@@ -6,6 +6,7 @@ interface ResultPanelProps {
   blue65Result: SimResult;
   savings: number;
   alreadyBlue65: boolean;
+  isEmployee: boolean;
 }
 
 interface BarProps {
@@ -17,7 +18,7 @@ interface BarProps {
 }
 
 function ComparisonBar({ label, sub, amount, max, tone }: BarProps) {
-  const width = Math.max(6, Math.round((amount / max) * 100));
+  const width = (amount / max) * 100;
   return (
     <div>
       <div className="flex items-end justify-between gap-2">
@@ -47,15 +48,18 @@ export default function ResultPanel({
   blue65Result,
   savings,
   alreadyBlue65,
+  isEmployee,
 }: ResultPanelProps) {
   const maxTax = Math.max(whiteResult.totalTax, blue65Result.totalTax, 1);
   const monthlyTakeHome = currentResult.takeHome / 12;
+
+  const healthDiff = whiteResult.healthInsurance - blue65Result.healthInsurance;
 
   const rows = [
     { label: "所得税（復興特別所得税込み）", value: currentResult.incomeTax },
     { label: "住民税（均等割を含む）", value: currentResult.residentTax },
     { label: "社会保険料（概算）", value: currentResult.socialInsurance },
-    { label: "課税所得", value: currentResult.taxableIncome },
+    { label: "課税所得（所得税）", value: currentResult.taxableIncome },
   ];
 
   return (
@@ -80,7 +84,13 @@ export default function ResultPanel({
           </p>
           {alreadyBlue65 ? (
             <p className="mt-0.5 text-[13px] font-bold leading-snug text-foreground-950 md:text-sm">
-              すでに青色申告（65万円）を選択中。最大限の控除が使えています。
+              65万円控除により、白色申告より税金が年間{formatYen(savings)}少なくなっています。
+            </p>
+          ) : savings === 0 ? (
+            <p className="mt-0.5 text-[13px] font-bold leading-snug text-foreground-950 md:text-sm">
+              {currentResult.profit === 0
+                ? "売上から経費を引いた利益が出ると、節税額が表示されます。"
+                : "この条件では、青色申告に変えても税額は変わりません。"}
             </p>
           ) : (
             <div>
@@ -193,14 +203,30 @@ export default function ResultPanel({
         </div>
       </div>
 
+      {!isEmployee && healthDiff > 0 ? (
+        <p className="mt-3 rounded-md bg-background-50 px-3 py-2.5 text-[12px] leading-relaxed text-foreground-700">
+          65万円控除にすると、税金のほかに国民健康保険料も年間およそ{formatYen(healthDiff)}下がる見込みです。
+        </p>
+      ) : null}
+      {isEmployee && currentResult.profit > 0 && currentResult.profit <= 200000 ? (
+        <p className="mt-3 rounded-md bg-background-50 px-3 py-2.5 text-[12px] leading-relaxed text-foreground-700">
+          <b>副業の利益が20万円以下です。</b>
+          所得税の確定申告が不要になる場合がありますが、住民税の申告は必要です。上の金額は、確定申告をした場合の計算です。
+        </p>
+      ) : null}
+      <p className="mt-3 rounded-md border border-primary-200 bg-primary-50 px-3 py-2.5 text-[12px] leading-relaxed text-foreground-800">
+        <b>青色申告には2つの条件があります。</b>
+        副業が「事業所得」にあたること（帳簿がなく小規模な場合などは「雑所得」で対象外）、期限までに税務署へ申請していることです。いま白色申告の人は、2027年3月15日までの申請で令和9年（2027年）分から使えます。
+      </p>
+
       <p className="mt-3 flex items-start gap-1.5 text-[10px] leading-relaxed text-foreground-500">
         <i className="ri-information-line mt-[1px] shrink-0 text-sm text-foreground-400"></i>
-        ※詳細設定を未入力の場合は独身・扶養控除なしの目安です。給与所得控除・基礎控除・社会保険料を簡易的に見積もった概算で、実際の税額は所得控除や自治体により異なります。
+        ※詳細設定を未入力の場合は独身・扶養控除なしの目安です。社会保険料は、会社員は年収の15%（高年収では多めに出ます）、フリーランスは国民年金（月17,920円）と国民健康保険の目安（40歳未満・単身）で計算しています。住民税の配偶者・扶養控除は1人33万円です。実際の税額は、ほかの控除や自治体により異なります。
       </p>
 
       <p className="mt-3 flex items-start gap-1.5 border-t border-background-200 pt-2.5 text-[9.5px] leading-relaxed text-foreground-500">
         <i className="ri-shield-check-line mt-[1px] shrink-0 text-[11px] text-primary-600"></i>
-        計算根拠：令和8年（2026年）度 最新税制・法令ベース（最終確認：2026年12月）
+        計算根拠：令和8年分の所得税・令和9年度の住民税（最終確認：2026年12月）
       </p>
     </section>
   );

@@ -1,5 +1,5 @@
 import Reveal from "@/components/base/Reveal";
-import { nisaServices } from "@/mocks/nisa-page";
+import { config } from "../../../../config.js";
 import { formatMan } from "@/utils/tax";
 
 interface NisaServicesProps {
@@ -37,7 +37,7 @@ export default function NisaServices({ annualSaving, totalValue }: NisaServicesP
         </Reveal>
 
         <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
-          {nisaServices.map((service, index) => (
+          {config.nisa.filter((service) => /^https?:/.test(service.url)).map((service, index) => (
             <Reveal key={service.name} delay={index * 90}>
               <article
                 className={`flex h-full flex-col rounded-lg border bg-background-50 p-4 transition-colors md:p-5 ${
@@ -86,7 +86,9 @@ export default function NisaServices({ annualSaving, totalValue }: NisaServicesP
                 </ul>
 
                 <a
-                  href="#nisa-simulator"
+                  href={service.url}
+                  target="_blank"
+                  rel="sponsored nofollow noopener"
                   className={`mt-4 inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md px-4 py-2.5 text-[12px] font-bold transition-colors whitespace-nowrap ${
                     service.highlight
                       ? "bg-primary-500 text-background-50 hover:bg-primary-600"

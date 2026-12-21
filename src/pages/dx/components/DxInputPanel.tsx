@@ -8,8 +8,6 @@ interface DxInputPanelProps {
   onReset: () => void;
 }
 
-const formatPeople = (value: number) => `${value}名`;
-const formatHourly = (value: number) => `${new Intl.NumberFormat("ja-JP").format(value)}円`;
 
 export default function DxInputPanel({
   input,
@@ -47,8 +45,8 @@ export default function DxInputPanel({
           max={300}
           step={1}
           onChange={(v) => onUpdate({ employees: v })}
-          formatValue={formatPeople}
-          formatBound={formatPeople}
+          unit="名"
+          scale={1}
         />
 
         <SliderField
@@ -59,8 +57,8 @@ export default function DxInputPanel({
           max={20}
           step={1}
           onChange={(v) => onUpdate({ staff: v })}
-          formatValue={formatPeople}
-          formatBound={formatPeople}
+          unit="名"
+          scale={1}
         />
 
         <div>
@@ -135,8 +133,8 @@ export default function DxInputPanel({
           max={6000}
           step={100}
           onChange={(v) => onUpdate({ hourlyRate: v })}
-          formatValue={formatHourly}
-          formatBound={(v) => `${new Intl.NumberFormat("ja-JP").format(v)}円`}
+          unit="円"
+          scale={1}
         />
       </div>
 

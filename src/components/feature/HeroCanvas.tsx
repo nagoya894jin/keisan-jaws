@@ -14,9 +14,11 @@ interface HeroCanvasProps {
 }
 
 export default function HeroCanvas({ mode = "section", frameCount }: HeroCanvasProps) {
+  // スマホはメモリが少ないため、枚数と大きさをおさえる
+  const small = window.matchMedia("(max-width: 767px)").matches;
   const totalFrames = Math.max(
     12,
-    Math.round(frameCount ?? (mode === "page" ? 48 : FRAME_COUNT)),
+    Math.round((frameCount ?? (mode === "page" ? 48 : FRAME_COUNT)) * (small ? 0.4 : 1)),
   );
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const framesRef = useRef<(ImageBitmap | HTMLCanvasElement)[]>([]);
@@ -30,6 +32,10 @@ export default function HeroCanvas({ mode = "section", frameCount }: HeroCanvasP
 
   // STEP 1: Preload the video and decode it into an array of image frames.
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setFailed(true);
+      return undefined;
+    }
     let cancelled = false;
     const video = document.createElement("video");
     video.crossOrigin = "anonymous";
@@ -75,7 +81,7 @@ export default function HeroCanvas({ mode = "section", frameCount }: HeroCanvasP
           throw new Error("invalid video dimensions");
         }
 
-        const maxLong = 1600;
+        const maxLong = small ? 800 : 1600;
         const scale = Math.min(1, maxLong / Math.max(videoWidth, videoHeight));
         const targetW = Math.round(videoWidth * scale);
         const targetH = Math.round(videoHeight * scale);
@@ -150,7 +156,7 @@ export default function HeroCanvas({ mode = "section", frameCount }: HeroCanvasP
         /* noop */
       }
     };
-  }, [totalFrames]);
+  }, [totalFrames, small]);
 
   // STEP 2: Size the canvas to its display size (devicePixelRatio aware)
   useEffect(() => {
