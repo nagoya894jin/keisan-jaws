@@ -2,20 +2,8 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 const SITE = "https://nagoya894jin.github.io/keisan-jaws/";
 const html = readFileSync("out/index.html", "utf8");
-const pages = {
-  tax: ["副業・フリーランスの税金と手取り計算｜青色申告の節税額がわかる【令和8年対応】計算JAWS",
-    "副業やフリーランスの税金・手取りと、青色申告（65万円控除）にしたときの節税額を30秒で計算。令和8年度税制改正の基礎控除最大104万円に対応。登録不要・無料。"],
-  salary: ["転職後の手取り計算｜年収アップで手取りはいくら増える？【令和8年対応】計算JAWS",
-    "いまの年収と転職後の年収から、社会保険料・所得税・住民税を引いた手取りの差を計算。令和8年度税制改正に対応。登録不要・無料。"],
-  dx: ["バックオフィスDXの削減コスト試算｜勤怠・経費・請求書の手作業を時間と金額に 計算JAWS",
-    "従業員数と手作業の業務を選ぶだけで、クラウド化で減らせる時間と人件費を試算。登録不要・無料。"],
-  wall: ["2026年最新『年収の壁』手取り＆働き損チェッカー｜計算JAWS",
-    "登録不要・30秒で完了。パート・アルバイトの社会保険と税金の壁を一発シミュレーション。"],
-  "ideco-nisa": ["iDeCo・新NISA 節税額＆将来資産シミュレーター｜計算JAWS",
-    "毎月の積立額を入れるだけ。所得税・住民税の節税インパクトと将来の運用益をグラフで見える化。"],
-  unemployment: ["失業保険（基本手当）総額シミュレーター｜計算JAWS",
-    "退職前の月給と勤続年数を入れるだけ。受給総額・日額・給付日数をパッと試算。"],
-};
+// 題名と説明は src/page-meta.json にまとめてある（画面を移動したときの題名と共通）
+const pages = JSON.parse(readFileSync("src/page-meta.json", "utf8"));
 const build = (title, desc, url) => html
   // Search Consoleの所有権確認タグはトップページだけに置く
   .replace(/\s*<meta name="google-site-verification"[^>]*>/, "")

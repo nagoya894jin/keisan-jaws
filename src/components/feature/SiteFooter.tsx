@@ -85,6 +85,9 @@ export default function SiteFooter() {
               <p className="mt-2 text-[11px] leading-[1.9] text-foreground-600">
                 当サイトの計算ツールは、入力値をブラウザ内のみで処理し、サーバーへの送信・保存は行いません。お問い合わせフォームでご入力いただいた内容は、返信およびサービス改善の目的にのみ利用し、第三者へ販売・提供することはありません。
               </p>
+              <p className="mt-2 text-[11px] leading-[1.9] text-foreground-600">
+                当サイトでは、利用状況の把握のためにGoogleアナリティクスを使用しています。Cookieなどを通じて、閲覧したページや利用環境などの情報がGoogleに送信されます。また、お問い合わせフォームの送信には外部サービス「FormSubmit」を利用しており、ご入力内容は同サービスを経由して運営者に届きます。
+              </p>
             </div>
           </div>
 
