@@ -1,5 +1,5 @@
 import { formatMan, formatYen } from "@/utils/tax";
-import type { WallStatus, WallSummary } from "@/hooks/useWallSimulation";
+import type { WallStatus, InsurancePlan, WallSummary } from "@/hooks/useWallSimulation";
 
 interface WallResultPanelProps {
   summary: WallSummary;
@@ -32,7 +32,7 @@ const STATUS_STYLE: Record<
   },
 };
 
-function statusCopy(status: WallStatus, gap: number, loss: number, wall: string) {
+function statusCopy(status: WallStatus, gap: number, loss: number, wall: string, plan: InsurancePlan) {
   if (status === "safe") {
     return loss > 0
       ? `いまは扶養内の安全圏。${wall}の壁まであと${formatMan(gap)}で、超えると手取りが約${formatMan(loss)}減る可能性があります。`
@@ -41,7 +41,10 @@ function statusCopy(status: WallStatus, gap: number, loss: number, wall: string)
   if (status === "warning") {
     return `あと${formatMan(gap)}働くと「働き損ゾーン」に入ります。${wall}を超えた瞬間に手取りが約${formatMan(loss)}減る計算です。`;
   }
-  return `${wall}を超えているため社会保険に加入済みです。目先の手取りは増えにくいものの、将来の年金額は増えていきます。`;
+  if (plan === "own") {
+    return `年収が${wall}以上のため扶養から外れ、国民健康保険などを自分で払う計算です。${wall}の手前と比べると、超えた直後の手取りは約${formatMan(loss)}減ります。`;
+  }
+  return `${wall}以上働いているため社会保険に加入済みです。目先の手取りは増えにくいものの、将来の年金額は増えていきます。`;
 }
 
 export default function WallResultPanel({ summary }: WallResultPanelProps) {
@@ -58,7 +61,7 @@ export default function WallResultPanel({ summary }: WallResultPanelProps) {
 
   const style = STATUS_STYLE[status];
   const chipLabel =
-    status === "safe" ? "安全圏" : status === "warning" ? "働き損ゾーン" : "社会保険 加入済み";
+    status === "safe" ? "安全圏" : status === "warning" ? "働き損ゾーン" : current.plan === "own" ? "扶養の対象外" : "社会保険 加入済み";
   const maxGross = Math.max(...trend.map((row) => row.gross), 1);
 
   return (
@@ -106,7 +109,7 @@ export default function WallResultPanel({ summary }: WallResultPanelProps) {
         <div className={`mt-3 flex items-start gap-2 border-t pt-2.5 ${status === "safe" ? "border-accent-200" : "warn-line"}`}>
           <i className={`${style.icon} mt-[1px] text-sm ${style.amount}`}></i>
           <p className="text-[11px] leading-[1.85] text-foreground-700">
-            {statusCopy(status, gapToWall, lossAmount, applicableWallLabel)}
+            {statusCopy(status, gapToWall, lossAmount, applicableWallLabel, current.plan)}
           </p>
         </div>
       </div>
@@ -143,7 +146,11 @@ export default function WallResultPanel({ summary }: WallResultPanelProps) {
             {current.insured ? formatYen(current.socialInsurance) : "0円"}
           </p>
           <p className="mt-1.5 text-[10.5px] text-foreground-500">
-            {current.insured ? "本人負担の目安（年収の15%で概算）" : "扶養内のため負担なし"}
+            {current.plan === "company"
+              ? "本人負担の目安（年収の15%で概算）"
+              : current.plan === "own"
+                ? "国民健康保険・国民年金の目安（学生は健康保険のみ）"
+                : "扶養内のため負担なし"}
           </p>
         </div>
       </div>
@@ -159,7 +166,7 @@ export default function WallResultPanel({ summary }: WallResultPanelProps) {
             </span>
             <span className="flex items-center gap-1 text-[10px] text-foreground-600">
               <span className="warn-bar h-2 w-4 rounded-sm"></span>
-              手取り（社会保険加入）
+              手取り（社会保険料の負担あり）
             </span>
           </div>
         </div>
@@ -212,7 +219,7 @@ export default function WallResultPanel({ summary }: WallResultPanelProps) {
         </div>
 
         <p className="mt-3 border-t border-background-200 pt-2.5 text-[10.5px] leading-relaxed text-foreground-500">
-          バーの長さが年収、塗りの部分が手取りです。社会保険に加入する年収（オレンジ）では、塗りが短くなることがあります。
+          バーの長さが年収、塗りの部分が手取りです。社会保険料を払う年収（オレンジ）では、塗りが短くなることがあります。
         </p>
       </div>
 
@@ -225,7 +232,7 @@ export default function WallResultPanel({ summary }: WallResultPanelProps) {
 
       <p className="mt-3 flex items-start gap-1.5 text-[10px] leading-relaxed text-foreground-500">
         <i className="ri-information-line mt-[1px] text-sm text-foreground-400"></i>
-        概算です。給与所得控除・基礎控除・住民税（所得割10%・均等割5,000円）・社会保険料（本人負担15%相当）を簡易的に見積もっています。実際の加入判定は勤務先・年金事務所の確認が必要です。
+        概算です。給与所得控除・基礎控除・住民税（所得割10%・均等割5,000円）・社会保険料（勤務先で加入する場合は本人負担15%相当、扶養から外れる場合は国民年金 月17,920円＋国民健康保険の目安）を簡易的に見積もっています。実際の加入判定は勤務先・年金事務所の確認が必要です。
       </p>
 
       <p className="mt-3 flex items-start gap-1.5 border-t border-background-200 pt-2.5 text-[9.5px] leading-relaxed text-foreground-500">

@@ -1,7 +1,29 @@
 import { useState, type FormEvent } from "react";
 import Reveal from "@/components/base/Reveal";
+import { config } from "../../../../config.js";
 
-const SUBMIT_ADDR = "https://readdy.ai/api/form/dck81241tadad3o3o20g";
+// 届け先が未設定の間は、Readdyの受付（Readdyの管理画面に届く）を使う
+const READDY_ADDR = "https://readdy.ai/api/form/dck81241tadad3o3o20g";
+const FAILED = "送信に失敗しました。時間をおいてもう一度お試しください。";
+
+/** FormSubmit経由でメールとして届ける */
+async function sendByMail(formData: FormData): Promise<boolean> {
+  const field = (name: string) => String(formData.get(name) ?? "").trim();
+  const response = await fetch(`https://formsubmit.co/ajax/${config.contactFormId}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({
+      _subject: `【計算JAWS】お問い合わせ：${field("category")}`,
+      _template: "table",
+      お名前: field("name") || "（未記入）",
+      ...(field("email") ? { email: field("email") } : {}),
+      種類: field("category"),
+      内容: field("message") || "（未記入）",
+    }),
+  });
+  const result = (await response.json().catch(() => null)) as { success?: string | boolean } | null;
+  return response.ok && String(result?.success) === "true";
+}
 const MAX_MESSAGE = 500;
 
 const CATEGORIES = [
@@ -45,7 +67,19 @@ export default function ContactSection() {
     setErrorMessage("");
 
     try {
-      const response = await fetch(SUBMIT_ADDR, {
+      if (config.contactFormId) {
+        if (await sendByMail(formData)) {
+          setStatus("success");
+          form.reset();
+          setMessage("");
+        } else {
+          setStatus("error");
+          setErrorMessage(FAILED);
+        }
+        return;
+      }
+
+      const response = await fetch(READDY_ADDR, {
         method: "POST",
         body: formData,
       });
@@ -72,7 +106,7 @@ export default function ContactSection() {
         setErrorMessage(
           serverMessage && serverMessage.length < 160
             ? serverMessage
-            : "送信に失敗しました。時間をおいてもう一度お試しください。",
+            : FAILED,
         );
         return;
       }

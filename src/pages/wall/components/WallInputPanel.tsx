@@ -51,12 +51,12 @@ export default function WallInputPanel({ input, onUpdate, onReset }: WallInputPa
 
         <OptionToggle
           label="勤務先の従業員数"
-          hint="106万円の壁は、従業員51人以上の職場だけに適用されます"
+          hint="51人以上の職場では、週20時間以上働くと年収にかかわらず社会保険に入ります"
           value={input.largeCompany ? "large" : "small"}
           onChange={(v) => onUpdate({ largeCompany: v === "large" })}
           options={[
-            { value: "large", label: "51人以上", note: "106万円から社会保険" },
-            { value: "small", label: "50人以下", note: "130万円から社会保険" },
+            { value: "large", label: "51人以上", note: "週20時間から社会保険" },
+            { value: "small", label: "50人以下", note: "130万円から扶養の対象外" },
           ]}
         />
 
@@ -73,12 +73,13 @@ export default function WallInputPanel({ input, onUpdate, onReset }: WallInputPa
 
         <OptionToggle
           label="学生ですか？"
-          hint="学生は106万円の加入要件から外れ、130万円の扶養判定だけが対象になります"
-          value={input.isStudent ? "yes" : "no"}
-          onChange={(v) => onUpdate({ isStudent: v === "yes" })}
+          hint="学生は週20時間以上でも原則加入の対象外。扶養のラインは130万円、19〜22歳は150万円です"
+          value={input.isStudent ? (input.age19to22 ? "young" : "yes") : "no"}
+          onChange={(v) => onUpdate({ isStudent: v !== "no", age19to22: v === "young" })}
           options={[
             { value: "no", label: "いいえ", note: "一般の被扶養者として判定" },
-            { value: "yes", label: "はい", note: "勤労学生控除も反映" },
+            { value: "young", label: "はい（19〜22歳）", note: "扶養は150万円未満まで" },
+            { value: "yes", label: "はい（その他の年齢）", note: "扶養は130万円未満まで" },
           ]}
         />
 

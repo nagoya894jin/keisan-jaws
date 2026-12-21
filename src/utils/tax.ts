@@ -148,7 +148,7 @@ export function calcTaxes(
 }
 
 /** 国民年金：令和8年度 月17,920円 */
-const NATIONAL_PENSION = 17920 * 12;
+export const NATIONAL_PENSION = 17920 * 12;
 
 /** 国民健康保険の目安（40歳未満・単身）。料率は市区町村で変わる */
 export function nationalHealthInsurance(income: number): number {

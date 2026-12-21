@@ -12,7 +12,7 @@ import { wallFaqs, wallGuides } from "@/mocks/wall-page";
 
 const BADGES = [
   { icon: "ri-timer-flash-line", label: "登録不要・30秒で完了" },
-  { icon: "ri-shield-check-line", label: "106万・130万の壁を判定" },
+  { icon: "ri-shield-check-line", label: "週20時間・130万の壁を判定" },
   { icon: "ri-lock-line", label: "入力はブラウザ内のみ" },
 ];
 
@@ -90,7 +90,7 @@ export default function WallSimulatorPage() {
 
         <ToolGuideSection
           title="2026年最新改正で変わった「税金の壁」と「社会保険の壁」"
-          lead="106万円・130万円の違いを押さえると、働き方の判断がぐっとラクになります。"
+          lead="「週20時間」と130万円の違いを押さえると、働き方の判断がぐっとラクになります。"
           guides={wallGuides}
           footerTitle="世帯全体の手取りも一緒に確認したい方へ"
           footerBody="扶養を外れたときの税金と、法人側のコストは別のツールで試算できます。"

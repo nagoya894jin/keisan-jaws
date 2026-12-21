@@ -10,6 +10,10 @@
    ※ url を "" （空）にすると、そのカードは表示されません。
    ===================================================================== */
 export const config = {
+  /* お問い合わせフォームの届け先（FormSubmit から届く、アドレスの代わりの文字列）
+     ※このファイルは誰でも見られるので、メールアドレスそのものは書かないこと */
+  contactFormId: "",
+
   /* 案A：税金ページ（/tax/）  cta: はボタンの文字 */
   tax: [
     {
@@ -212,7 +216,7 @@ export const config = {
       rank: "1",
       name: "SBI証券",
       tagline: "iDeCoもNISAも、手数料の安さで選ぶならここ",
-      price: "iDeCo事務手数料 月額171円〜",
+      price: "iDeCo事務手数料 月額186円〜",
       badge: "ネット証券最大手",
       features: [
         "iDeCoの加入時・運用中の手数料が業界最低水準",
@@ -227,7 +231,7 @@ export const config = {
       rank: "2",
       name: "楽天証券",
       tagline: "楽天ポイントで、無理なく積立を続けたい人に",
-      price: "iDeCo事務手数料 月額171円〜",
+      price: "iDeCo事務手数料 月額186円〜",
       badge: "初心者口座数No.1クラス",
       features: [
         "楽天ポイントを使って投資信託を購入できる",
@@ -242,7 +246,7 @@ export const config = {
       rank: "3",
       name: "マネックス証券",
       tagline: "米国株と長期積立を組み合わせたい人に",
-      price: "iDeCo事務手数料 月額171円〜",
+      price: "iDeCo事務手数料 月額186円〜",
       badge: "米国株に強い",
       features: [
         "米国株の買付手数料が無料",
@@ -285,21 +289,6 @@ export const config = {
       ],
       cta: "求人を見てみる",
       url: "https://doda.jp/",
-      highlight: false,
-    },
-    {
-      rank: "3",
-      name: "退職・給付金サポート窓口",
-      tagline: "離職票の確認から給付申請までまとめて相談",
-      price: "初回相談 無料（社会保険労務士に依頼する場合は有料）",
-      badge: "手続きの不安を解消",
-      features: [
-        "離職理由の記載内容を一緒に確認できる",
-        "給付申請の必要書類と流れがわかる",
-        "再就職手当・求職活動の実績づくりを相談できる",
-      ],
-      cta: "相談窓口を確認する",
-      url: "https://www.hellowork.mhlw.go.jp/",
       highlight: false,
     },
   ],

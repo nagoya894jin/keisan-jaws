@@ -48,7 +48,7 @@ export const tools = [
     audience: "パート・時短",
     title: "年収の壁 手取り＆働き損チェッカー",
     description:
-      "見込み年収と働き方を選ぶだけ。100万・103万・106万・130万の壁のどこにいるか、社会保険に入ると手取りがどう変わるかをその場で確認できます。",
+      "見込み年収と働き方を選ぶだけ。119万・130万・178万の壁のどこにいるか、社会保険に入ると手取りがどう変わるかをその場で確認できます。",
     points: ["壁までの残り年収", "社会保険の加入判定", "扶養内の手取り"],
     href: "/wall/",
     cta: "今すぐチェックする",
@@ -81,8 +81,7 @@ export const tools = [
     href: "/unemployment/",
     cta: "今すぐ計算する",
     icon: "ri-hand-coin-line",
-    image:
-      "https://readdy.ai/api/search-image?query=Clean%20modern%203D%20illustration%20of%20an%20open%20hand%20receiving%20a%20large%20golden%20yen%20coin%2C%20a%20simple%20document%20folder%20and%20a%20round%20calendar%20icon%20floating%20beside%20it%2C%20deep%20navy%20and%20light%20blue%20accents%2C%20plain%20very%20light%20silver%20background%2C%20soft%20studio%20lighting%2C%20clearly%20recognizable%20unemployment%20benefit%20concept%2C%20centered%20composition%2C%20generous%20empty%20space%2C%20no%20text&width=900&height=640&seq=jaws-tool-unemployment-06&orientation=landscape",
+    image: `${import.meta.env.BASE_URL}images/tax.jpg`,
   },
 ];
 

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>お問い合わせメールの初期設定｜計算JAWS</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:34rem;margin:0 auto;padding:2.5rem 1.25rem;line-height:1.8;color:#0f172a}
+h1{font-size:1.4rem;line-height:1.5}
+label{display:block;font-weight:700;margin-top:1.5rem}
+input,button{font:inherit;box-sizing:border-box;width:100%;padding:.75rem;border-radius:.4rem;margin-top:.4rem}
+input{border:1px solid #94a3b8}
+button{border:0;background:#155dfc;color:#fff;font-weight:700;cursor:pointer;margin-top:1rem}
+button:disabled{opacity:.6}
+</style>
+</head>
+<body>
+<h1>お問い合わせメールの初期設定</h1>
+<p>運営者用のページです。受け取りたいメールアドレスを入れてボタンを押すと、FormSubmit（フォームの内容をメールで届ける無料サービス）から確認メールが届きます。</p>
+<form id="f">
+<label for="m">受け取るメールアドレス</label>
+<input id="m" type="email" required autocomplete="email">
+<button>確認メールを送る</button>
+</form>
+<p id="r" role="status"></p>
+<script>
+f.onsubmit = async (e) => {
+  e.preventDefault();
+  const b = f.querySelector("button");
+  b.disabled = true;
+  r.textContent = "送信中…";
+  try {
+    const res = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(m.value.trim()), {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ _subject: "【計算JAWS】初期設定", 内容: "計算JAWSのお問い合わせフォームの初期設定です。" }),
+    });
+    const j = await res.json();
+    r.textContent = String(j.success) === "true"
+      ? "メールを送りました。受信箱を確認してください。"
+      : "FormSubmitからの返事：" + j.message + "（Activation と書かれていれば、確認メールが届いています）";
+  } catch {
+    r.textContent = "通信できませんでした。時間をおいて、もう一度お試しください。";
+  }
+  b.disabled = false;
+};
+</script>
+</body>
+</html>

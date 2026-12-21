@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from "react";
-import { calcTaxes, salaryIncomeDeduction } from "@/utils/tax";
+import { calcTaxes, NATIONAL_PENSION, nationalHealthInsurance, salaryIncomeDeduction } from "@/utils/tax";
 
 export interface WallInput {
   /** 現在の見込み年収（円） */
@@ -8,8 +8,10 @@ export interface WallInput {
   largeCompany: boolean;
   /** 週の所定労働時間が20時間以上か */
   overTwentyHours: boolean;
-  /** 学生かどうか（106万円の加入要件から外れる） */
+  /** 学生かどうか（週20時間以上でも勤務先の社会保険の対象外） */
   isStudent: boolean;
+  /** 19〜22歳か（扶養のラインが150万円になる） */
+  age19to22: boolean;
   /** 配偶者の年収目安（円） */
   spouseIncome: number;
 }
@@ -22,7 +24,12 @@ export interface WallTakeHome {
   takeHome: number;
   monthlyTakeHome: number;
   insured: boolean;
+  /** 勤務先の社会保険か、扶養から外れて自分で払うか */
+  plan: InsurancePlan;
 }
+
+/** none=扶養内、company=勤務先の社会保険、own=国民健康保険など */
+export type InsurancePlan = "none" | "company" | "own";
 
 export type WallStatus = "safe" | "warning" | "insured";
 
@@ -63,11 +70,14 @@ const INITIAL_INPUT: WallInput = {
   largeCompany: true,
   overTwentyHours: false,
   isStudent: false,
+  age19to22: false,
   spouseIncome: 0,
 };
 
 const SOCIAL_RATE = 0.15;
 const WALL_130 = 1300000;
+/** 19歳以上23歳未満（配偶者を除く）の扶養のライン。2025年10月から */
+const WALL_150 = 1500000;
 const TREND_STEP = 10000;
 const MAN = 10000;
 
@@ -96,7 +106,7 @@ function spouseDeductionOf(spouseGross: number) {
 
 export function calcTakeHome(
   gross: number,
-  insured: boolean,
+  plan: InsurancePlan,
   isStudent: boolean,
   spouseIncome: number,
 ): WallTakeHome {
@@ -104,7 +114,14 @@ export function calcTakeHome(
   const spouse = spouseDeductionOf(spouseIncome);
   // 勤労学生控除：合計所得89万円以下（給与だけなら年収163万円以下）
   const student = isStudent && total <= 89 * MAN;
-  const socialInsurance = insured ? Math.round(gross * SOCIAL_RATE) : 0;
+  const insured = plan !== "none";
+  // 扶養から外れた場合は国民健康保険＋国民年金。学生の国民年金は扶養の有無で変わらないので含めない
+  const socialInsurance =
+    plan === "company"
+      ? Math.round(gross * SOCIAL_RATE)
+      : plan === "own"
+        ? nationalHealthInsurance(total) + (isStudent ? 0 : NATIONAL_PENSION)
+        : 0;
   const { incomeTax, residentTax } = calcTaxes(total, socialInsurance, false, 0, {
     income: spouse.income + (student ? 27 * MAN : 0),
     resident: spouse.resident + (student ? 26 * MAN : 0),
@@ -120,6 +137,7 @@ export function calcTakeHome(
     takeHome,
     monthlyTakeHome: Math.round(takeHome / 12),
     insured,
+    plan,
   };
 }
 
@@ -130,8 +148,12 @@ export function calcTakeHome(
 const insuredByHours = (input: WallInput) =>
   !input.isStudent && input.largeCompany && input.overTwentyHours;
 
-export function isInsured(gross: number, input: WallInput): boolean {
-  return insuredByHours(input) || gross >= WALL_130;
+const dependentWall = (input: WallInput) =>
+  input.isStudent && input.age19to22 ? WALL_150 : WALL_130;
+
+export function planOf(gross: number, input: WallInput): InsurancePlan {
+  if (insuredByHours(input)) return "company";
+  return gross >= dependentWall(input) ? "own" : "none";
 }
 
 /** 住民税119万円・社会保険130万円・所得税178万円の節目 */
@@ -139,7 +161,7 @@ const WALL_ROWS: { wall: number; label: string; description: string }[] = [
   { wall: 1000000, label: "100万円", description: "比較用" },
   { wall: 1190000, label: "119万円", description: "超えると住民税がかかり始める目安" },
   { wall: 1300000, label: "130万円", description: "社会保険の扶養から外れるライン" },
-  { wall: 1500000, label: "150万円", description: "比較用" },
+  { wall: 1500000, label: "150万円", description: "19〜22歳の学生が社会保険の扶養から外れるライン" },
   { wall: 1780000, label: "178万円", description: "超えると所得税がかかり始めるライン" },
 ];
 
@@ -154,22 +176,23 @@ export function useWallSimulation() {
 
   const summary = useMemo<WallSummary>(() => {
     const gross = input.annualIncome;
-    const insured = isInsured(gross, input);
-    const current = calcTakeHome(gross, insured, input.isStudent, input.spouseIncome);
+    const plan = planOf(gross, input);
+    const insured = plan !== "none";
+    const current = calcTakeHome(gross, plan, input.isStudent, input.spouseIncome);
 
     const byHours = insuredByHours(input);
-    const applicableWall = WALL_130;
-    const wallLabel = byHours ? "週20時間" : "130万円";
+    const applicableWall = dependentWall(input);
+    const wallLabel = byHours ? "週20時間" : `${applicableWall / MAN}万円`;
 
     const before = calcTakeHome(
       applicableWall - TREND_STEP,
-      isInsured(applicableWall - TREND_STEP, input),
+      planOf(applicableWall - TREND_STEP, input),
       input.isStudent,
       input.spouseIncome,
     );
     const after = calcTakeHome(
       applicableWall + TREND_STEP,
-      isInsured(applicableWall + TREND_STEP, input),
+      planOf(applicableWall + TREND_STEP, input),
       input.isStudent,
       input.spouseIncome,
     );
@@ -185,13 +208,13 @@ export function useWallSimulation() {
     ).sort((a, b) => a - b);
 
     const trend: WallTrendRow[] = levels.map((level) => {
-      const rowInsured = isInsured(level, input);
-      const data = calcTakeHome(level, rowInsured, input.isStudent, input.spouseIncome);
+      const rowPlan = planOf(level, input);
+      const data = calcTakeHome(level, rowPlan, input.isStudent, input.spouseIncome);
       return {
         gross: level,
         label: `${Math.round(level / 10000).toLocaleString("ja-JP")}万円`,
         takeHome: data.takeHome,
-        insured: rowInsured,
+        insured: rowPlan !== "none",
         isCurrent: level === gross,
       };
     });

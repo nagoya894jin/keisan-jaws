@@ -2,6 +2,8 @@ import Reveal from "@/components/base/Reveal";
 import { config } from "../../../../config.js";
 import { formatMan } from "@/utils/tax";
 
+const services = config.unemployment.filter((service) => /^https?:/.test(service.url));
+
 interface UnemploymentServicesProps {
   totalBenefit: number;
 }
@@ -19,7 +21,7 @@ export default function UnemploymentServices({ totalBenefit }: UnemploymentServi
               <h2 className="mt-1.5 text-balance font-heading text-xl font-black leading-snug tracking-tight text-foreground-950 md:text-2xl">
                 退職後のキャリア＆収入アップを支援する
                 <br className="hidden sm:block" />
-                おすすめ転職サービス3選
+                おすすめ転職サービス{services.length}選
               </h2>
               <p className="mt-2 text-pretty text-[12.5px] leading-relaxed text-foreground-600">
                 {totalBenefit > 0 ? (
@@ -43,8 +45,8 @@ export default function UnemploymentServices({ totalBenefit }: UnemploymentServi
           </div>
         </Reveal>
 
-        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
-          {config.unemployment.filter((service) => /^https?:/.test(service.url)).map((service, index) => (
+        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
+          {services.map((service, index) => (
             <Reveal key={service.name} delay={index * 90}>
               <article
                 className={`flex h-full flex-col rounded-lg border bg-background-50 p-4 transition-colors md:p-5 ${
