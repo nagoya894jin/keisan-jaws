@@ -17,6 +17,8 @@ const pages = {
     "退職前の月給と勤続年数を入れるだけ。受給総額・日額・給付日数をパッと試算。"],
 };
 const build = (title, desc, url) => html
+  // Search Consoleの所有権確認タグはトップページだけに置く
+  .replace(/\s*<meta name="google-site-verification"[^>]*>/, "")
   .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
   .replace(/(name="description"\s+content=")[^"]*/, `$1${desc}`)
   .replace(/((?:property="og|name="twitter):title"\s+content=")[^"]*/g, `$1${title}`)
@@ -28,4 +30,4 @@ for (const [path, [title, desc]] of Object.entries(pages)) {
 }
 writeFileSync("out/404.html", build("ページが見つかりません｜計算JAWS", "ページが見つかりません。", SITE)
   .replace("</title>", '</title>\n    <meta name="robots" content="noindex" />'));
-writeFileSync("out/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${["", ...Object.keys(pages).map((p) => `${p}/`)].map((p) => `<url><loc>${SITE}${p}</loc></url>`).join("")}</urlset>\n`);
+writeFileSync("out/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${["", ...Object.keys(pages).map((p) => `${p}/`)].map((p) => `  <url><loc>${SITE}${p}</loc></url>\n`).join("")}</urlset>\n`);

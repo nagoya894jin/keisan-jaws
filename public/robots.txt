@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nagoya894jin.github.io/keisan-jaws/sitemap.xml
