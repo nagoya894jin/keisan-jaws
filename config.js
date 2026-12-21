@@ -129,7 +129,12 @@ export const config = {
   ],
 
   /* 転職ページのバナー広告（A8.netのタグを、そのまま ` ` の間へ貼る） */
-  salaryBanners: [],
+  salaryBanners: [
+    // doda チャレンジ＝障害のある方向けの転職サービス（A8.net、300×250）
+    `<a href="https://px.a8.net/svt/ejp?a8mat=4BIW0C+1VA04Y+47GS+5ZU29" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www25.a8.net/svt/bgt?aid=261221772113&wid=001&eno=01&mid=s00000019630001007000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIW0C+1VA04Y+47GS+5ZU29" alt="">`,
+  ],
 
   /* 案C：法人DXページ（/dx/）  cta: はボタンの文字 */
   dx: [
@@ -328,5 +333,10 @@ export const config = {
   ],
 
   /* 失業保険ページのバナー広告（A8.netのタグを、そのまま ` ` の間へ貼る） */
-  unemploymentBanners: [],
+  unemploymentBanners: [
+    // doda チャレンジ＝障害のある方向けの転職サービス（A8.net、300×250）
+    `<a href="https://px.a8.net/svt/ejp?a8mat=4BIW0C+1VA04Y+47GS+5ZU29" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www25.a8.net/svt/bgt?aid=261221772113&wid=001&eno=01&mid=s00000019630001007000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www10.a8.net/0.gif?a8mat=4BIW0C+1VA04Y+47GS+5ZU29" alt="">`,
+  ],
 };
