@@ -19,8 +19,8 @@ button:disabled{opacity:.6}
 <h1>お問い合わせメールの初期設定</h1>
 <p>運営者用のページです。受け取りたいメールアドレスを入れてボタンを押すと、FormSubmit（フォームの内容をメールで届ける無料サービス）から確認メールが届きます。</p>
 <form id="f">
-<label for="m">受け取るメールアドレス</label>
-<input id="m" type="email" required autocomplete="email">
+<label for="m">受け取るメールアドレス（テスト送信のときは届いた文字列）</label>
+<input id="m" type="text" inputmode="email" required autocomplete="email">
 <button>確認メールを送る</button>
 </form>
 <p id="r" role="status"></p>
@@ -36,12 +36,14 @@ f.onsubmit = async (e) => {
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({ _subject: "【計算JAWS】初期設定", 内容: "計算JAWSのお問い合わせフォームの初期設定です。" }),
     });
-    const j = await res.json();
+    const t = await res.text();
+    let j;
+    try { j = JSON.parse(t); } catch { throw new Error("status " + res.status + " " + t.replace(/<[^>]*>/g, " ").trim().slice(0, 300)); }
     r.textContent = String(j.success) === "true"
       ? "メールを送りました。受信箱を確認してください。"
       : "FormSubmitからの返事：" + j.message + "（Activation と書かれていれば、確認メールが届いています）";
-  } catch {
-    r.textContent = "通信できませんでした。時間をおいて、もう一度お試しください。";
+  } catch (err) {
+    r.textContent = "通信できませんでした。時間をおいて、もう一度お試しください。（" + err.message + "）";
   }
   b.disabled = false;
 };
