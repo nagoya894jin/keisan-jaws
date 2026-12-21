@@ -38,7 +38,7 @@ export default function SiteHeader() {
         <div className="flex h-16 items-center justify-between gap-4 md:h-[72px]">
           <Link to="/" className="flex shrink-0 cursor-pointer items-center gap-2.5">
             <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-foreground-900 text-background-50">
-              <i className="ri-calculator-line text-lg"></i>
+              <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="" width="30" height="30" />
             </span>
             <span className="flex flex-col leading-none">
               <span className="font-heading text-[17px] font-black tracking-tight text-foreground-950">

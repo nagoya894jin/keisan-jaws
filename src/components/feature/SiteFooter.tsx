@@ -17,7 +17,7 @@ export default function SiteFooter() {
           <div className="md:col-span-5">
             <Link to="/" className="flex cursor-pointer items-center gap-2.5">
               <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-foreground-900 text-background-50">
-                <i className="ri-calculator-line text-lg"></i>
+                <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="" width="30" height="30" />
               </span>
               <span className="flex flex-col leading-none">
                 <span className="font-heading text-[17px] font-black tracking-tight text-foreground-950">
