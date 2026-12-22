@@ -5,6 +5,8 @@ import {
   AGE_BAND_LABEL,
   DAILY_CAP,
   INSURED_BAND_LABEL,
+  REASON_LABEL,
+  benefitDaysOf,
   type AgeBand,
   type InsuredBand,
   type LeaveReason,
@@ -20,27 +22,23 @@ interface UnemploymentInputPanelProps {
 const AGE_OPTIONS = (Object.keys(AGE_BAND_LABEL) as AgeBand[]).map((value) => ({
   value,
   label: AGE_BAND_LABEL[value],
-  note: `上限額 ${formatYen(DAILY_CAP[value])}`,
+  note: `1日の上限 ${formatYen(DAILY_CAP[value])}`,
 }));
 
-const INSURED_OPTIONS = (Object.keys(INSURED_BAND_LABEL) as InsuredBand[]).map((value) => ({
-  value,
-  label: INSURED_BAND_LABEL[value],
-  note:
-    value === "under1"
-      ? "12か月未満は受給できない場合があります"
-      : value === "oneToFive"
-        ? "自己都合は90日が基本"
-        : value === "fiveToTen"
-          ? "自己都合は90日が基本"
-          : value === "tenToTwenty"
-            ? "自己都合は120日"
-            : "自己都合は150日",
-}));
+/** 加入期間ごとの説明。選んだ退職理由と年齢に合わせて、もらえる日数を出す */
+const insuredOptions = ({ ageBand, reason }: UnemploymentInput) =>
+  (Object.keys(INSURED_BAND_LABEL) as InsuredBand[]).map((value) => {
+    const days = benefitDaysOf(ageBand, value, reason);
+    const head = `${REASON_LABEL[reason]}で辞めた場合：`;
+    let note = `${head}最大${days}日分もらえる`;
+    if (days === 0) note = `${head}原則もらえない（12か月以上の加入が必要）`;
+    else if (value === "under1") note += "（6か月以上の加入が必要）";
+    return { value, label: INSURED_BAND_LABEL[value], note };
+  });
 
 const REASON_OPTIONS: { value: LeaveReason; label: string; note: string }[] = [
-  { value: "self", label: "自己都合", note: "給付制限 1か月" },
-  { value: "company", label: "会社都合", note: "制限なし・日数多め" },
+  { value: "self", label: "自己都合", note: "支給開始まで約1か月多く待つ" },
+  { value: "company", label: "会社都合", note: "待ち時間が短く、日数も多め" },
 ];
 
 export default function UnemploymentInputPanel({
@@ -74,7 +72,7 @@ export default function UnemploymentInputPanel({
       <div className="mt-5 space-y-6">
         <OptionToggle
           label="退職時の年齢"
-          hint="年齢区分によって所定給付日数と日額の上限が変わります"
+          hint="年齢によって、もらえる日数と1日あたりの上限額が変わります"
           columns={2}
           value={input.ageBand}
           onChange={(v) => onUpdate({ ageBand: v as AgeBand })}
@@ -93,16 +91,16 @@ export default function UnemploymentInputPanel({
 
         <OptionToggle
           label="雇用保険の加入期間"
-          hint="被保険者期間の合計です。自己都合は12か月以上が受給の基本条件"
+          hint="長く入っているほど、失業手当（失業中に1日単位でもらえるお金）の日数が増えます"
           columns={1}
           value={input.insuredBand}
           onChange={(v) => onUpdate({ insuredBand: v as InsuredBand })}
-          options={INSURED_OPTIONS}
+          options={insuredOptions(input)}
         />
 
         <OptionToggle
           label="退職理由"
-          hint="給付日数と給付制限の有無が変わります"
+          hint="もらえる日数と、もらえるまでの待ち時間が変わります"
           columns={2}
           value={input.reason}
           onChange={(v) => onUpdate({ reason: v as LeaveReason })}
