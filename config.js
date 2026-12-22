@@ -79,56 +79,36 @@ export const config = {
 <img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BIW06+49LUUQ+35XE+661TT" alt="">`,
   ],
 
-  /* 案B：転職ページ（/salary/）  cta: はボタンの文字 */
+  /* 案B：転職ページ（/salary/） いちばん目立つボタン。提携できたら url: を広告リンクに変える
+     ※広告リンクの行き先が「年収査定」でない場合は、cta: と points: の文も行き先に合わせること */
+  salaryMain: {
+    name: "dodaの年収査定",
+    cta: "自分の適正年収を調べる",
+    note: "無料・約3分。dodaの会員登録が必要です",
+    points: [
+      "自分の経歴なら、年収いくらが相場か",
+      "今後30年間の年収の見通し",
+      "経歴が近い人の転職例",
+    ],
+    url: "https://assess.doda.jp/",
+  },
+
+  /* 転職ページの「ほかの進め方」（文字だけの小さなリンク） */
   salary: [
     {
-      rank: "1",
+      purpose: "担当者に相談しながら進めたい",
       name: "リクルートエージェント",
-      tagline: "求人数が多く、初めての転職でも動きやすい",
-      price: "完全無料（転職成功時に企業が費用負担）",
-      badge: "求人数 No.1クラス",
-      features: [
-        "非公開求人を含む幅広い求人を紹介",
-        "キャリアアドバイザーが応募書類を添削",
-        "年収交渉までサポートしてくれる",
-      ],
-      cta: "無料で相談してみる",
       url: "https://www.r-agent.com/",
-      highlight: true,
     },
     {
-      rank: "2",
+      purpose: "企業からのスカウトを待ちたい",
       name: "ビズリーチ",
-      tagline: "年収アップを狙うなら、スカウト型が有利",
-      price: "登録無料（一部有料プランあり）",
-      badge: "ハイクラスに強い",
-      features: [
-        "企業・ヘッドハンターから直接スカウト",
-        "年収1,000万円以上の求人も豊富",
-        "自分の市場価値を数値で確認できる",
-      ],
-      cta: "無料で登録する",
       url: "https://www.bizreach.jp/",
-      highlight: false,
-    },
-    {
-      rank: "3",
-      name: "doda",
-      tagline: "求人検索とエージェントを両方使える",
-      price: "完全無料",
-      badge: "使い分けがしやすい",
-      features: [
-        "自分で探す検索とエージェント支援の併用",
-        "転職サイト・エージェント・スカウトが1つに",
-        "書類添削や面接対策のノウハウが充実",
-      ],
-      cta: "求人を見てみる",
-      url: "https://doda.jp/",
-      highlight: false,
     },
   ],
 
-  /* 転職ページのバナー広告（A8.netのタグを、そのまま ` ` の間へ貼る） */
+  /* 転職ページのバナー広告（A8.netのタグを、そのまま ` ` の間へ貼る）
+     ※見出しは「障害のある方の転職には」。別の種類の広告を足すときは CareerServices.tsx の見出しも変える */
   salaryBanners: [
     // doda チャレンジ＝障害のある方向けの転職サービス（A8.net、300×250）
     `<a href="https://px.a8.net/svt/ejp?a8mat=4BIW0C+1VA04Y+47GS+5ZU29" rel="nofollow">

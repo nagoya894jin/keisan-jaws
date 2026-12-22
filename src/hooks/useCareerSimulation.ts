@@ -75,6 +75,15 @@ function buildBreakdown(
   };
 }
 
+/** 手取りを毎月 monthlyUp 円増やすのに必要な額面年収（1万円単位で切り上げ） */
+export function requiredSalary(input: CareerInput, monthlyUp: number): number {
+  const takeHomeOf = (gross: number) => buildBreakdown(gross, input.bonusMonths, input.ageOver40).takeHome;
+  const target = takeHomeOf(input.currentSalary) + monthlyUp * 12;
+  let gross = Math.ceil(input.currentSalary / 10000) * 10000;
+  while (takeHomeOf(gross) < target) gross += 10000;
+  return gross;
+}
+
 export function useCareerSimulation() {
   const [input, setInput] = useState<CareerInput>(INITIAL_INPUT);
 

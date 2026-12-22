@@ -82,14 +82,14 @@ export default function CareerResultPanel({ summary }: CareerResultPanelProps) {
         </h2>
       </header>
 
-      <div className="mt-4 flex items-start gap-2.5 rounded-lg border border-accent-200 bg-accent-50 px-3.5 py-3.5">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-500/10 text-accent-600">
+      <div className={`mt-4 flex items-start gap-2.5 rounded-lg border px-3.5 py-3.5 ${increased ? "border-accent-200 bg-accent-50" : "warn-surface warn-line"}`}>
+        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${increased ? "bg-accent-500/10 text-accent-600" : "warn-dot"}`}>
           <i
             className={`${increased ? "ri-arrow-up-circle-line" : "ri-arrow-down-circle-line"} text-lg`}
           ></i>
         </span>
         <div className="min-w-0">
-          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-accent-700">
+          <p className={`text-[10px] font-bold uppercase tracking-[0.14em] ${increased ? "text-accent-700" : "warn-ink"}`}>
             Take home difference
           </p>
           <div>
@@ -97,7 +97,7 @@ export default function CareerResultPanel({ summary }: CareerResultPanelProps) {
               転職後の手取りは年間で
             </p>
             <p className="mt-1 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
-              <span className="num font-heading text-xl font-black leading-none text-accent-600 md:text-2xl">
+              <span className={`num font-heading text-xl font-black leading-none md:text-2xl ${increased ? "text-accent-600" : "warn-ink"}`}>
                 {increased ? "＋" : "−"}
                 {formatYen(Math.abs(diff))}
               </span>
@@ -106,7 +106,7 @@ export default function CareerResultPanel({ summary }: CareerResultPanelProps) {
               </span>
             </p>
           </div>
-          <p className="num mt-0.5 text-[11.5px] font-bold text-accent-700">
+          <p className={`num mt-0.5 text-[11.5px] font-bold ${increased ? "text-accent-700" : "warn-ink"}`}>
             月あたり {increased ? "＋" : "−"}
             {formatYen(Math.abs(monthlyDiff))} の変化
           </p>
@@ -155,7 +155,7 @@ export default function CareerResultPanel({ summary }: CareerResultPanelProps) {
         </div>
         <div className="rounded-lg bg-background-50 p-3.5">
           <p className="text-[10px] font-bold text-foreground-500">手取りの差（月）</p>
-          <p className="num mt-1 font-heading text-lg font-black text-accent-600">
+          <p className={`num mt-1 font-heading text-lg font-black ${increased ? "text-accent-600" : "warn-ink"}`}>
             {monthlyDiff >= 0 ? "＋" : "−"}
             {formatYen(Math.abs(monthlyDiff))}
           </p>

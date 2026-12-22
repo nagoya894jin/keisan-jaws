@@ -85,7 +85,7 @@ export default function CareerSimulatorPage() {
           </div>
         </section>
 
-        <CareerServices diff={summary.diff} />
+        <CareerServices input={input} diff={summary.diff} />
         <CareerGuideSection />
         <CareerFaqSection />
       </main>
