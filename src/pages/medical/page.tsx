@@ -1,7 +1,10 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import AdBanners from "@/components/feature/AdBanners";
 import SliderField from "@/components/base/SliderField";
+import ShareResult from "@/components/feature/ShareResult";
+import NextTools from "@/components/feature/NextTools";
+import { nextTools } from "@/mocks/next-tools";
+import { formatYen } from "@/utils/tax";
 import SiteHeader from "@/components/feature/SiteHeader";
 import SiteFooter from "@/components/feature/SiteFooter";
 import ToolPageHero from "@/components/feature/ToolPageHero";
@@ -13,8 +16,8 @@ import PersonFields from "@/components/feature/PersonFields";
 import { usePerson } from "@/hooks/usePerson";
 import { medicalFaqs, medicalGuides } from "@/mocks/medical-page";
 import { medicalRefund } from "@/utils/deduction";
-import { config } from "../../../config.js";
 import MedicalResultPanel from "./components/MedicalResultPanel";
+import MedicalServices from "./components/MedicalServices";
 
 const BADGES = [
   { icon: "ri-timer-flash-line", label: "登録不要・30秒で完了" },
@@ -100,19 +103,16 @@ export default function MedicalSimulatorPage() {
               </div>
               <div className="lg:col-span-7">
                 <MedicalResultPanel result={result} paid={paid} reimbursed={reimbursed} />
+                {result.totalCut > 0 ? (
+                  <ShareResult text={`医療費控除を計算したら、税金が${formatYen(result.totalCut)}安くなる目安でした。家族の分も合算できます。`} path="medical" tags={["医療費控除", "確定申告"]} />
+                ) : null}
               </div>
             </div>
           </div>
         </section>
 
-        {config.medicalBanners.length > 0 ? (
-          <section id="services" className="w-full scroll-mt-20 bg-background-100 py-10 text-center">
-            <span className="inline-flex rounded-full border border-foreground-200 px-2.5 py-1 text-[10px] font-bold text-foreground-500">
-              PR・広告を含みます
-            </span>
-            <AdBanners tags={config.medicalBanners} />
-          </section>
-        ) : null}
+        <MedicalServices person={person} deduction={result.deduction} />
+        <NextTools items={nextTools.medical} />
 
         <ToolGuideSection
           title="対象になる医療費と、申告のしかた"

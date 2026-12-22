@@ -1,4 +1,7 @@
 import { Link } from "react-router-dom";
+import ShareResult from "@/components/feature/ShareResult";
+import NextTools from "@/components/feature/NextTools";
+import { nextTools } from "@/mocks/next-tools";
 import SiteHeader from "@/components/feature/SiteHeader";
 import SiteFooter from "@/components/feature/SiteFooter";
 import ToolPageHero from "@/components/feature/ToolPageHero";
@@ -80,12 +83,14 @@ export default function CareerSimulatorPage() {
               </div>
               <div className="lg:col-span-7">
                 <CareerResultPanel input={input} summary={summary} />
+                <ShareResult text="転職後の手取り、額面だけ見ていると意外と増えません。返事をする前に、社会保険料と税金を引いた差額を確かめました。" path="salary" tags={["転職", "手取り"]} />
               </div>
             </div>
           </div>
         </section>
 
         <CareerServices input={input} diff={summary.diff} />
+        <NextTools items={nextTools.salary} />
         <CareerGuideSection />
         <CareerFaqSection />
       </main>

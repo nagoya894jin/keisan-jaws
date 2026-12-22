@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import AdBanners from "@/components/feature/AdBanners";
+import RecommendBar from "@/components/feature/RecommendBar";
 import { config } from "../../../../config.js";
 import { requiredSalary, type CareerInput } from "@/hooks/useCareerSimulation";
 import { formatMan } from "@/utils/tax";
@@ -161,10 +162,10 @@ export default function CareerServices({ input, diff }: CareerServicesProps) {
           </div>
         ) : null}
 
-        {config.salaryBanners.length > 0 ? (
+        {config.ads.dodachallenge.tag ? (
           <div className="mt-8 border-t border-background-300/70 pt-6 text-center">
             <p className="text-[11.5px] font-bold text-foreground-700">障害のある方の転職には</p>
-            <AdBanners tags={config.salaryBanners} />
+            <AdBanners tags={[config.ads.dodachallenge.tag]} />
           </div>
         ) : null}
 
@@ -172,6 +173,7 @@ export default function CareerServices({ input, diff }: CareerServicesProps) {
           ※ 各サービスの内容は公開情報をもとにした参考情報です。最新の求人・サポート内容は必ず公式サイトでご確認ください。当サイトは各社の紹介により報酬を受け取る場合があります。
         </p>
       </div>
+      <RecommendBar text={diff < 0 ? "決める前に、適正年収を確かめる" : "その提示額が相場どおりか確かめる"} />
     </section>
   );
 }

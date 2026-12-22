@@ -1,4 +1,6 @@
 import InputPanel from "./InputPanel";
+import ShareResult from "@/components/feature/ShareResult";
+import { formatYen } from "@/utils/tax";
 import ResultPanel from "./ResultPanel";
 import type { useTaxSimulation } from "@/hooks/useTaxSimulation";
 
@@ -61,6 +63,13 @@ export default function SimulatorSection({ sim }: SimulatorSectionProps) {
               alreadyBlue65={alreadyBlue65}
               isEmployee={input.workStyle === "employee"}
             />
+            {savings > 0 ? (
+              <ShareResult
+                text={`青色申告（65万円控除）で、税金が年${formatYen(savings)}安くなる目安でした。白色申告のままの人は確かめてみてください。`}
+                path="tax"
+                tags={["確定申告", "青色申告"]}
+              />
+            ) : null}
           </div>
         </div>
       </div>

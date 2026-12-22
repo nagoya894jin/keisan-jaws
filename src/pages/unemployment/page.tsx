@@ -1,4 +1,7 @@
 import { Link } from "react-router-dom";
+import ShareResult from "@/components/feature/ShareResult";
+import NextTools from "@/components/feature/NextTools";
+import { nextTools } from "@/mocks/next-tools";
 import SiteHeader from "@/components/feature/SiteHeader";
 import SiteFooter from "@/components/feature/SiteFooter";
 import ToolPageHero from "@/components/feature/ToolPageHero";
@@ -81,12 +84,14 @@ export default function UnemploymentSimulatorPage() {
               </div>
               <div className="lg:col-span-7">
                 <UnemploymentResultPanel summary={summary} />
+                <ShareResult text="失業手当が何日分、いくらもらえるか、30秒で目安が分かりました。辞める前に確かめておくと安心です。" path="unemployment" tags={["失業保険", "退職"]} />
               </div>
             </div>
           </div>
         </section>
 
-        <UnemploymentServices totalBenefit={summary.totalBenefit} />
+        <UnemploymentServices summary={summary} monthlyWage={input.monthlyWage} />
+        <NextTools items={nextTools.unemployment} />
 
         <ToolGuideSection
           title="知っておきたい、失業保険の3つのポイント"

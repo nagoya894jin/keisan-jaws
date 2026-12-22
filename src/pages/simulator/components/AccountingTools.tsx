@@ -1,115 +1,51 @@
-import AdBanners from "@/components/feature/AdBanners";
-import Reveal from "@/components/base/Reveal";
+import Recommendation from "@/components/feature/Recommendation";
 import { config } from "../../../../config.js";
-import { formatYen } from "@/utils/tax";
+import { formatYen, type WorkStyle } from "@/utils/tax";
 
 interface AccountingToolsProps {
   savings: number;
+  alreadyBlue65: boolean;
+  workStyle: WorkStyle;
 }
 
-export default function AccountingTools({ savings }: AccountingToolsProps) {
+export default function AccountingTools({ savings, alreadyBlue65, workStyle }: AccountingToolsProps) {
+  const { freee, moneyforward, yayoi } = config.ads;
+  const employee = workStyle === "employee";
+  const candidates = [
+    { why: "帳簿づけが初めてなら", ad: freee },
+    { why: "給与と副業をまとめて申告するなら", ad: moneyforward },
+    { why: "青色申告に絞ったソフトなら", ad: yayoi },
+  ];
+  const main = employee ? moneyforward : freee;
+
+  let title = `青色申告に変えると、税金が年${formatYen(savings)}安くなります`;
+  let bar = `年${formatYen(savings)}の節税に必要なものを見る`;
+  if (savings === 0) {
+    title = "利益が出始める前に、帳簿の準備を";
+    bar = "申告の準備に必要なものを見る";
+  } else if (alreadyBlue65) {
+    title = `65万円控除で、税金が年${formatYen(savings)}安くなっています`;
+    bar = "65万円控除を続けるコツを見る";
+  }
+
   return (
-    <section id="tools" className="w-full scroll-mt-20 bg-background-100 py-12 md:py-16">
-      <div className="mx-auto w-full max-w-content px-4 md:px-6 lg:px-10">
-        <Reveal>
-          <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-2xl">
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-accent-600">
-                Recommended tools
-              </p>
-              <h2 className="mt-1.5 font-heading text-xl font-black leading-snug tracking-tight text-foreground-950 md:text-2xl">
-                この節税額をラクに手に入れる
-                <br className="hidden sm:block" />
-                おすすめ会計ソフト3選
-              </h2>
-              <p className="mt-2 text-[12.5px] leading-relaxed text-foreground-600">
-                65万円控除の条件になる複式簿記・電子申告を、ソフトの力でかんたんに。
-                いまの条件なら年間
-                <span className="num mx-1 font-bold text-accent-700">
-                  {formatYen(savings)}
-                </span>
-                の節税が狙えます。
-              </p>
-            </div>
-            <span className="inline-flex w-fit shrink-0 items-center gap-1 rounded-full border border-foreground-200 px-2.5 py-1 text-[10px] font-bold text-foreground-500 whitespace-nowrap">
-              PR・広告を含みます
-            </span>
-          </div>
-        </Reveal>
-
-        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
-          {config.tax.filter((tool) => /^https?:/.test(tool.url)).map((tool, index) => (
-            <Reveal key={tool.name} delay={index * 90}>
-              <article
-                className={`flex h-full flex-col rounded-lg border bg-background-50 p-4 transition-colors md:p-5 ${
-                  tool.highlight
-                    ? "border-primary-300"
-                    : "border-background-300/70 hover:border-foreground-300"
-                }`}
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span
-                    className={`flex h-7 shrink-0 items-center rounded-full px-2.5 text-[10px] font-bold ${
-                      tool.highlight
-                        ? "bg-primary-500 text-background-50"
-                        : "bg-secondary-100 text-secondary-700"
-                    }`}
-                  >
-                    {tool.highlight ? "いちばんおすすめ" : `第${tool.rank}位`}
-                  </span>
-                  <span className="flex items-center gap-1 text-[10px] font-medium text-foreground-500 whitespace-nowrap">
-                    <i className="ri-star-fill text-[11px] text-accent-500"></i>
-                    {tool.badge}
-                  </span>
-                </div>
-
-                <h3 className="mt-3 font-heading text-base font-black leading-snug text-foreground-950">
-                  {tool.name}
-                </h3>
-                <p className="mt-1 text-[11.5px] leading-relaxed text-foreground-600">
-                  {tool.tagline}
-                </p>
-
-                <p className="num mt-3 rounded-md bg-background-100 px-2.5 py-1.5 text-[11px] font-bold text-foreground-800">
-                  {tool.price}
-                </p>
-
-                <ul className="mt-3 flex-1 space-y-1.5">
-                  {tool.features.map((feature) => (
-                    <li
-                      key={feature}
-                      className="flex items-start gap-1.5 text-[11px] leading-relaxed text-foreground-600"
-                    >
-                      <i className="ri-check-line mt-[1px] shrink-0 text-sm text-accent-600"></i>
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
-
-                <a
-                  href={tool.url}
-                  target="_blank"
-                  rel="sponsored nofollow noopener"
-                  className={`mt-4 inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-md px-4 py-2.5 text-[12px] font-bold transition-colors whitespace-nowrap ${
-                    tool.highlight
-                      ? "bg-primary-500 text-background-50 hover:bg-primary-600"
-                      : "border border-foreground-200 text-foreground-900 hover:bg-background-100"
-                  }`}
-                >
-                  {tool.cta}
-                  <i className="ri-arrow-right-up-line text-sm"></i>
-                </a>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-
-        <AdBanners tags={config.taxBanners} />
-
-        <p className="mt-4 text-[10px] leading-relaxed text-foreground-500">
-          ※ 料金は各社の公開情報をもとにした参考価格です。最新のプラン内容・無料期間は必ず公式サイトでご確認ください。当サイトは各社の紹介により報酬を受け取る場合があります。
-        </p>
-      </div>
-    </section>
+    <Recommendation
+      title={title}
+      figure={savings > 0 ? { label: "この節税が5年続くと", value: formatYen(savings * 5), note: "今の条件が変わらない場合の概算" } : undefined}
+      body={
+        <>
+          <p>65万円の控除を受けるには、複式簿記（お金の動きを2つの面から記録する帳簿）と、e-Taxでの申告が必要です。手書きでは大変ですが、会計ソフトなら取引を入れるだけで両方できます。</p>
+          {alreadyBlue65 ? null : (
+            <p className="mt-2">青色申告には、税務署への事前の届け出も必要です。まだの人は、2027年3月15日までに出すと2027年分から使えます（始めたばかりの人は、開業から2か月以内）。</p>
+          )}
+        </>
+      }
+      ad={main}
+      reason={employee ? "会社の給与と副業を、まとめて申告する人に。" : "はじめて自分で帳簿をつける人に。"}
+      points={["銀行やカードの明細を自動で取り込む", "青色申告の決算書まで作れる", "e-Taxでの申告に対応"]}
+      more={candidates.filter((item) => item.ad !== main)}
+      bar={bar}
+      note="料金やプランによって、使える機能が変わります。"
+    />
   );
 }

@@ -1,4 +1,9 @@
 import { Link } from "react-router-dom";
+import ShareResult from "@/components/feature/ShareResult";
+import NextTools from "@/components/feature/NextTools";
+import { nextTools } from "@/mocks/next-tools";
+import { formatYen } from "@/utils/tax";
+import { furusatoLimit } from "@/utils/deduction";
 import SiteHeader from "@/components/feature/SiteHeader";
 import SiteFooter from "@/components/feature/SiteFooter";
 import ToolPageHero from "@/components/feature/ToolPageHero";
@@ -20,6 +25,7 @@ const BADGES = [
 
 export default function FurusatoSimulatorPage() {
   const { person, update, reset } = usePerson();
+  const { limit } = furusatoLimit(person);
 
   return (
     <div className="min-h-screen bg-background-50 font-sans text-foreground-950">
@@ -68,12 +74,16 @@ export default function FurusatoSimulatorPage() {
               </div>
               <div className="lg:col-span-7">
                 <FurusatoResultPanel person={person} />
+                {limit > 0 ? (
+                  <ShareResult text={`今年のふるさと納税、わたしの上限の目安は${formatYen(limit)}でした。12月31日の支払いまでが今年分です。`} path="furusato" tags={["ふるさと納税"]} caution="上限額から年収を推測されたくない人は、金額を消してください。" />
+                ) : null}
               </div>
             </div>
           </div>
         </section>
 
-        <FurusatoServices />
+        <FurusatoServices person={person} />
+        <NextTools items={nextTools.furusato} />
 
         <ToolGuideSection
           title="年末に間に合わせるための3つの注意点"

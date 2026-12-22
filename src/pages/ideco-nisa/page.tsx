@@ -1,4 +1,8 @@
 import { Link } from "react-router-dom";
+import ShareResult from "@/components/feature/ShareResult";
+import NextTools from "@/components/feature/NextTools";
+import { nextTools } from "@/mocks/next-tools";
+import { formatYen } from "@/utils/tax";
 import SiteHeader from "@/components/feature/SiteHeader";
 import SiteFooter from "@/components/feature/SiteFooter";
 import ToolPageHero from "@/components/feature/ToolPageHero";
@@ -81,12 +85,16 @@ export default function NisaSimulatorPage() {
               </div>
               <div className="min-w-0 lg:col-span-7">
                 <NisaResultPanel input={input} summary={summary} />
+                {summary.annualSaving > 0 ? (
+                  <ShareResult text={`iDeCoの節税額を計算したら、年${formatYen(summary.annualSaving)}の目安でした。`} path="ideco-nisa" tags={["iDeCo", "新NISA"]} />
+                ) : null}
               </div>
             </div>
           </div>
         </section>
 
-        <NisaServices annualSaving={summary.annualSaving} totalValue={summary.totalValue} />
+        <NisaServices input={input} summary={summary} />
+        <NextTools items={nextTools.nisa} />
 
         <ToolGuideSection
           title="iDeCoと新NISA、押さえておきたい3つのポイント"

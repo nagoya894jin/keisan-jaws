@@ -1,29 +1,35 @@
-import AdBanners from "@/components/feature/AdBanners";
+import { useMemo } from "react";
+import Recommendation from "@/components/feature/Recommendation";
 import { config } from "../../../../config.js";
+import { daysToDeadline } from "@/utils/deadline";
+import { furusatoLimit, type Person } from "@/utils/deduction";
+import { formatYen } from "@/utils/tax";
 
-export default function FurusatoServices() {
-  if (config.furusatoBanners.length === 0) return null;
+/** 返礼品は、寄附額の3割以下と決められている */
+const GIFT_RATE = 0.3;
+
+export default function FurusatoServices({ person }: { person: Person }) {
+  const { limit } = useMemo(() => furusatoLimit(person), [person]);
+  const days = daysToDeadline();
+  // 寄附しても税金が安くならない人にはすすめない
+  if (limit === 0) return null;
+
   return (
-    <section id="services" className="w-full scroll-mt-20 bg-background-100 py-12 md:py-16">
-      <div className="mx-auto w-full max-w-content px-4 md:px-6 lg:px-10">
-        <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-2xl">
-            <h2 className="text-balance font-heading text-xl font-black leading-snug tracking-tight text-foreground-950 md:text-2xl">
-              上限額がわかったら、返礼品を選ぶ
-            </h2>
-            <p className="mt-2 text-[12.5px] leading-relaxed text-foreground-600">
-              2026年分になるのは、12月31日までに支払いが終わった寄附です。受付の締め切りが早い自治体もあります。
-            </p>
-          </div>
-          <span className="inline-flex w-fit shrink-0 items-center whitespace-nowrap rounded-full border border-foreground-200 px-2.5 py-1 text-[10px] font-bold text-foreground-500">
-            PR・広告を含みます
-          </span>
-        </div>
-        <AdBanners tags={config.furusatoBanners} />
-        <p className="mt-4 text-[10px] leading-relaxed text-foreground-500">
-          ※ キャンペーンの内容・期間・条件は変わることがあります。必ずリンク先の公式サイトでご確認ください。当サイトは各社の紹介により報酬を受け取る場合があります。
+    <Recommendation
+      title={`${formatYen(limit)}までの寄附で、返礼品を選べます`}
+      figure={{ label: "もらえる返礼品の目安", value: `最大 約${formatYen(limit * GIFT_RATE)}分`, note: "返礼品は寄附額の3割以下と決められています" }}
+      body={
+        <p>
+          {days > 0 ? <strong className="font-bold text-foreground-950">今年分の締め切りは12月31日、今日を入れてあと{days}日です。</strong> : null}
+          支払いまで終わった寄附が対象です。自己負担は約2,000円なので、ふだん買うお米やお肉を選ぶと、家計の助けになります。
         </p>
-      </div>
-    </section>
+      }
+      ad={config.ads.furusatohonpo}
+      reason="お米・お肉・海鮮など、食べ物から選びたい人に。"
+      points={["上限額に合わせて返礼品を選べる", "申し込みから支払いまでネットで終わる", "寄附先が5つまでなら確定申告なしも可能"]}
+      more={[{ why: "めずらしい返礼品を選びたいなら", ad: config.ads.whisky }]}
+      bar={`${formatYen(limit)}の枠で返礼品を選ぶ`}
+      note="キャンペーンの内容・期間・条件は変わることがあります。お酒は20歳になってから。"
+    />
   );
 }

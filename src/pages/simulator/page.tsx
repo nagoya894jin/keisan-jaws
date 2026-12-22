@@ -1,4 +1,6 @@
 import { Link } from "react-router-dom";
+import NextTools from "@/components/feature/NextTools";
+import { nextTools } from "@/mocks/next-tools";
 import SiteHeader from "@/components/feature/SiteHeader";
 import SiteFooter from "@/components/feature/SiteFooter";
 import ToolPageHero from "@/components/feature/ToolPageHero";
@@ -59,7 +61,8 @@ export default function TaxSimulatorPage() {
           }
         />
         <SimulatorSection sim={sim} />
-        <AccountingTools savings={sim.savings} />
+        <AccountingTools savings={sim.savings} alreadyBlue65={sim.alreadyBlue65} workStyle={sim.input.workStyle} />
+        <NextTools items={nextTools.tax} />
         <GuideSection />
         <FaqSection />
         <section className="w-full bg-background-50 pb-12 md:pb-16">

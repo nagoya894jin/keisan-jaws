@@ -1,4 +1,7 @@
 import { Link } from "react-router-dom";
+import ShareResult from "@/components/feature/ShareResult";
+import NextTools from "@/components/feature/NextTools";
+import { nextTools } from "@/mocks/next-tools";
 import SiteHeader from "@/components/feature/SiteHeader";
 import SiteFooter from "@/components/feature/SiteFooter";
 import ToolPageHero from "@/components/feature/ToolPageHero";
@@ -81,12 +84,14 @@ export default function WallSimulatorPage() {
               </div>
               <div className="lg:col-span-7">
                 <WallResultPanel summary={summary} />
+                <ShareResult text="2026年の「年収の壁」、あといくら働けるかを確かめました。106万円の壁は、もうなくなっています。" path="wall" tags={["年収の壁", "扶養"]} />
               </div>
             </div>
           </div>
         </section>
 
-        <WallServices annualIncome={summary.current.gross} />
+        <WallServices input={input} summary={summary} />
+        <NextTools items={nextTools.wall} />
 
         <ToolGuideSection
           title="2026年最新改正で変わった「税金の壁」と「社会保険の壁」"

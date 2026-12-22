@@ -1,4 +1,7 @@
 import { Link } from "react-router-dom";
+import ShareResult from "@/components/feature/ShareResult";
+import NextTools from "@/components/feature/NextTools";
+import { nextTools } from "@/mocks/next-tools";
 import SiteHeader from "@/components/feature/SiteHeader";
 import SiteFooter from "@/components/feature/SiteFooter";
 import ToolPageHero from "@/components/feature/ToolPageHero";
@@ -82,12 +85,16 @@ export default function DxSimulatorPage() {
               </div>
               <div className="lg:col-span-7">
                 <DxResultPanel summary={summary} />
+                {summary.savedAnnualHours > 0 ? (
+                  <ShareResult text={`紙とExcelの事務作業、クラウドにすると年${summary.savedAnnualHours.toLocaleString("ja-JP")}時間減らせる計算でした。`} path="dx" tags={["業務改善", "DX"]} />
+                ) : null}
               </div>
             </div>
           </div>
         </section>
 
-        <DxServices savedCostAnnual={summary.savedCostAnnual} />
+        <DxServices input={input} summary={summary} />
+        <NextTools items={nextTools.dx} />
         <DxGuideSection />
         <DxFaqSection />
       </main>
