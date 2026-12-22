@@ -1,5 +1,33 @@
 export const tools = [
   {
+    id: "furusato",
+    layout: "large" as const,
+    tag: "ふるさと納税",
+    audience: "会社員・フリーランス",
+    title: "ふるさと納税 上限額シミュレーター",
+    description:
+      "年収と家族構成を選ぶだけ。自己負担2,000円に収まる寄附の上限額を、令和8年分の税制で計算します。",
+    points: ["寄附できる上限額", "実際の自己負担", "年収別の早見表"],
+    href: "/furusato/",
+    cta: "上限額を計算する",
+    icon: "ri-gift-line",
+    image: `${import.meta.env.BASE_URL}images/furusato.jpg`,
+  },
+  {
+    id: "medical",
+    layout: "large" as const,
+    tag: "医療費控除",
+    audience: "医療費が多かった人",
+    title: "医療費控除 いくら戻る？シミュレーター",
+    description:
+      "1年間に払った医療費と年収を入れるだけ。戻ってくる所得税と、翌年度に安くなる住民税をまとめて計算します。",
+    points: ["戻る所得税", "安くなる住民税", "対象になる医療費"],
+    href: "/medical/",
+    cta: "戻る金額を計算する",
+    icon: "ri-hospital-line",
+    image: `${import.meta.env.BASE_URL}images/medical.jpg`,
+  },
+  {
     id: "tax",
     layout: "large" as const,
     tag: "確定申告・節税",

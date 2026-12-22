@@ -1,6 +1,7 @@
 // 計算の確認。実行: npm test（期待値は税率表からの手計算）
 import assert from "node:assert";
 import * as t from "../src/utils/tax.ts";
+import { furusatoLimit, medicalRefund, type Person } from "../src/utils/deduction.ts";
 const M = 10000;
 const eq = (a: number, b: number, m: string) => assert.strictEqual(a, b, `${m}: ${a} != ${b}`);
 [[0,0],[74,74],[220,74],[360,116],[500,144],[660,176],[850,195],[2000,195]].forEach(([r,d]) => eq(t.salaryIncomeDeduction(r*M), d*M, `給与所得控除${r}`));
@@ -23,5 +24,13 @@ for (const workStyle of ["employee","freelance"] as const) for (let s=0;s<=2000;
 }
 const s = t.salaryTakeHome(500*M, 500*M/12, 0, 0, false);
 eq(s.socialInsurance, Math.round(5e6*(.0495+.00115+.0915+.005)), "社会保険料"); eq(s.takeHome, 5e6-s.socialInsurance-s.totalTax, "手取り");
+// ふるさと納税・医療費控除
+const base: Person = { workStyle:"employee", income:500*M, hasSpouse:false, dependents:0, students:0, otherDeduction:0 };
+// 年収500万円：所得割235,500円×20%÷84.895%＋2,000円＝57,480円
+eq(furusatoLimit(base).incomeLevy, 235500, "所得割"); eq(furusatoLimit(base).limit, 57000, "ふるさと納税 500万円");
+eq(furusatoLimit({ ...base, income:1360*M }).limit, 277000, "ふるさと納税 1,360万円"); eq(furusatoLimit({ ...base, income:100*M }).limit, 0, "住民税なし");
+const med = medicalRefund(base, 50*M, 0);
+eq(med.deduction, 40*M, "医療費控除"); eq(med.incomeTaxCut, 20400, "医療費 所得税"); eq(med.residentTaxCut, 40000, "医療費 住民税");
+eq(medicalRefund(base, 10*M, 0).totalCut, 0, "10万円以下"); eq(medicalRefund({ ...base, income:200*M }, 20*M, 0).threshold, 63000, "所得の5%"); eq(medicalRefund(base, 500*M, 0).deduction, 200*M, "上限200万円");
 console.log("計算テスト：すべて合格");
 if (process.argv[2]) { for (const g of [450,500,550,660,664,665,666,670,850,1000]) { const r=t.salaryTakeHome(g*M,g*M/12,0,0,false); console.log(g,r.takeHome,(r.takeHome/g/100).toFixed(1)+"%",r.socialInsurance) } const c=t.salaryTakeHome(500*M,500*M/12,0,0,true); console.log("40歳",c.takeHome,c.socialInsurance) }

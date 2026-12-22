@@ -2,6 +2,8 @@ import { Link } from "react-router-dom";
 
 const TOOLS = [
   { label: "税金＆青色申告 節税シミュレーター", href: "/tax/" },
+  { label: "ふるさと納税 上限額シミュレーター", href: "/furusato/" },
+  { label: "医療費控除シミュレーター", href: "/medical/" },
   { label: "転職後の手取り リアル比較", href: "/salary/" },
   { label: "年収の壁 手取り＆働き損チェッカー", href: "/wall/" },
   { label: "iDeCo・新NISA 節税＆資産シミュレーター", href: "/ideco-nisa/" },

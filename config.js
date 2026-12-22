@@ -197,6 +197,21 @@ export const config = {
 <img border="0" width="1" height="1" src="https://www15.a8.net/0.gif?a8mat=4BIW0C+7JHOMQ+2ZJ4+68EPD" alt="">`,
   ],
 
+  /* ふるさと納税ページのバナー広告（A8.netのタグを、そのまま ` ` の間へ貼る） */
+  furusatoBanners: [
+    // ふるさと本舗（A8.net、300×250）
+    `<a href="https://px.a8.net/svt/ejp?a8mat=4BIW0C+8VPSMQ+5IMU+601S1" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www24.a8.net/svt/bgt?aid=261221772537&wid=001&eno=01&mid=s00000025743001008000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www16.a8.net/0.gif?a8mat=4BIW0C+8VPSMQ+5IMU+601S1" alt="">`,
+    // 希少ウイスキー＝ふるさと納税の返礼品（A8.net、300×250）
+    `<a href="https://px.a8.net/svt/ejp?a8mat=4BIW0C+9IXP82+5U6O+BXB8X" rel="nofollow">
+<img border="0" width="300" height="250" alt="" src="https://www27.a8.net/svt/bgt?aid=261221772576&wid=001&eno=01&mid=s00000027240002003000&mc=1"></a>
+<img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BIW0C+9IXP82+5U6O+BXB8X" alt="">`,
+  ],
+
+  /* 医療費控除ページのバナー広告（A8.netのタグを、そのまま ` ` の間へ貼る） */
+  medicalBanners: [],
+
   /* 年収の壁ページ（/wall/） */
   wall: [
     {

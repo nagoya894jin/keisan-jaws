@@ -3,6 +3,8 @@ import { Link, useLocation } from "react-router-dom";
 
 const NAV_ITEMS = [
   { label: "確定申告", sub: "税金＆節税", href: "/tax/", icon: "ri-file-text-line" },
+  { label: "ふるさと納税", sub: "上限額", href: "/furusato/", icon: "ri-gift-line" },
+  { label: "医療費控除", sub: "戻る税金", href: "/medical/", icon: "ri-hospital-line" },
   { label: "転職手取り", sub: "年収リアル比較", href: "/salary/", icon: "ri-arrow-left-right-line" },
   { label: "年収の壁", sub: "扶養・働き損", href: "/wall/", icon: "ri-barricade-line" },
   { label: "iDeCo・NISA", sub: "節税・資産形成", href: "/ideco-nisa/", icon: "ri-plant-line" },
@@ -50,7 +52,7 @@ export default function SiteHeader() {
             </span>
           </Link>
 
-          <div className="hidden items-center gap-1 lg:flex">
+          <div className="hidden items-center gap-1 xl:flex">
             {NAV_ITEMS.map((item) => {
               const active = `${location.pathname.replace(/\/$/, "")}/` === item.href;
               return (
@@ -70,7 +72,7 @@ export default function SiteHeader() {
             })}
           </div>
 
-          <div className="hidden items-center gap-2 xl:flex">
+          <div className="hidden items-center gap-2 2xl:flex">
             <Link
               to="/tax/"
               className="inline-flex items-center gap-1.5 rounded-md bg-primary-500 px-4 py-2.5 text-[13px] font-bold text-background-50 transition-colors hover:bg-primary-600 cursor-pointer whitespace-nowrap"
@@ -85,14 +87,14 @@ export default function SiteHeader() {
             onClick={() => setOpen((v) => !v)}
             aria-label={open ? "メニューを閉じる" : "メニューを開く"}
             aria-expanded={open}
-            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-background-300/70 text-foreground-900 hover:bg-background-200 lg:hidden"
+            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-background-300/70 text-foreground-900 hover:bg-background-200 xl:hidden"
           >
             <i className={`text-xl ${open ? "ri-close-line" : "ri-menu-line"}`}></i>
           </button>
         </div>
 
         {open && (
-          <div className="border-t border-background-300/70 pb-4 pt-2 lg:hidden">
+          <div className="border-t border-background-300/70 pb-4 pt-2 xl:hidden">
             <p className="px-1 pb-1 pt-2 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground-500">
               無料ツール
             </p>

@@ -80,7 +80,7 @@ export function basicDeductionResident(total: number): number {
 }
 
 /** 配偶者控除。本人の合計所得が900万円を超えると減り、1,000万円超で0 */
-function spouseDeduction(total: number) {
+export function spouseDeduction(total: number) {
   if (total <= 900 * MAN) return { income: 38 * MAN, resident: 33 * MAN, gap: 5 * MAN };
   if (total <= 950 * MAN) return { income: 26 * MAN, resident: 22 * MAN, gap: 4 * MAN };
   if (total <= 1000 * MAN) return { income: 13 * MAN, resident: 11 * MAN, gap: 2 * MAN };

@@ -14,6 +14,11 @@ const BADGES = [
   { icon: "ri-lock-line", label: "入力はブラウザ内のみ" },
 ];
 
+const RELATED_TOOLS = [
+  { to: "/furusato/", label: "ふるさと納税の上限額", icon: "ri-gift-line" },
+  { to: "/medical/", label: "医療費控除を計算", icon: "ri-hospital-line" },
+];
+
 export default function TaxSimulatorPage() {
   const sim = useTaxSimulation();
 
@@ -57,6 +62,30 @@ export default function TaxSimulatorPage() {
         <AccountingTools savings={sim.savings} />
         <GuideSection />
         <FaqSection />
+        <section className="w-full bg-background-50 pb-12 md:pb-16">
+          <div className="mx-auto w-full max-w-content px-4 md:px-6 lg:px-10">
+            <div className="flex flex-col gap-4 rounded-lg border border-background-300/70 bg-background-100 p-4 md:flex-row md:items-center md:justify-between md:p-5">
+              <div className="min-w-0">
+                <h2 className="font-heading text-sm font-black text-foreground-950">確定申告で、ほかにも税金を減らせます</h2>
+                <p className="mt-1 text-[11.5px] leading-relaxed text-foreground-600">
+                  ふるさと納税と医療費控除も、同じ確定申告でまとめて手続きできます。
+                </p>
+              </div>
+              <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
+                {RELATED_TOOLS.map((tool) => (
+                  <Link
+                    key={tool.to}
+                    to={tool.to}
+                    className="inline-flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-foreground-200 bg-background-50 px-4 py-2.5 text-[12px] font-bold text-foreground-900 transition-colors hover:bg-background-100"
+                  >
+                    <i className={`${tool.icon} text-sm`}></i>
+                    {tool.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
       <SiteFooter />
     </div>

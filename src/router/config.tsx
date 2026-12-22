@@ -5,6 +5,8 @@ import TaxSimulatorPage from "../pages/simulator/page";
 import CareerSimulatorPage from "../pages/career/page";
 import DxSimulatorPage from "../pages/dx/page";
 import WallSimulatorPage from "../pages/wall/page";
+import FurusatoSimulatorPage from "../pages/furusato/page";
+import MedicalSimulatorPage from "../pages/medical/page";
 import NisaSimulatorPage from "../pages/ideco-nisa/page";
 import UnemploymentSimulatorPage from "../pages/unemployment/page";
 
@@ -36,6 +38,14 @@ const routes: RouteObject[] = [
   {
     path: "/unemployment",
     element: <UnemploymentSimulatorPage />,
+  },
+  {
+    path: "/furusato",
+    element: <FurusatoSimulatorPage />,
+  },
+  {
+    path: "/medical",
+    element: <MedicalSimulatorPage />,
   },
   {
     path: "*",
