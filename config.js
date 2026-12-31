@@ -25,12 +25,6 @@ export const config = {
 <img border="0" width="336" height="280" alt="" src="https://www22.a8.net/svt/bgt?aid=261221766125&wid=001&eno=01&mid=s00000017718057021000&mc=1"></a>
 <img border="0" width="1" height="1" src="https://www11.a8.net/0.gif?a8mat=4BIW06+22F7EA+3SPO+9FHKUP" alt="">`,
     },
-    moneyforward: {
-      name: "マネーフォワード クラウド確定申告",
-      tag: `<a href="https://px.a8.net/svt/ejp?a8mat=4BIW06+402X6A+4JGQ+BYLJL" rel="nofollow">
-<img border="0" width="300" height="250" alt="" src="https://www28.a8.net/svt/bgt?aid=261221766242&wid=001&eno=01&mid=s00000021185002009000&mc=1"></a>
-<img border="0" width="1" height="1" src="https://www17.a8.net/0.gif?a8mat=4BIW06+402X6A+4JGQ+BYLJL" alt="">`,
-    },
     yayoi: {
       name: "やよいの青色申告 オンライン",
       tag: `<a href="https://px.a8.net/svt/ejp?a8mat=4BIW06+49LUUQ+35XE+661TT" rel="nofollow">
