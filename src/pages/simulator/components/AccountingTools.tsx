@@ -9,14 +9,12 @@ interface AccountingToolsProps {
 }
 
 export default function AccountingTools({ savings, alreadyBlue65, workStyle }: AccountingToolsProps) {
-  const { freee, moneyforward, yayoi } = config.ads;
-  const employee = workStyle === "employee";
+  const { freee, yayoi } = config.ads;
   const candidates = [
     { why: "帳簿づけが初めてなら", ad: freee },
-    { why: "給与と副業をまとめて申告するなら", ad: moneyforward },
     { why: "青色申告に絞ったソフトなら", ad: yayoi },
   ];
-  const main = employee ? moneyforward : freee;
+  const main = freee;
 
   let title = `青色申告に変えると、税金が年${formatYen(savings)}安くなります`;
   let bar = `年${formatYen(savings)}の節税に必要なものを見る`;
@@ -41,7 +39,7 @@ export default function AccountingTools({ savings, alreadyBlue65, workStyle }: A
         </>
       }
       ad={main}
-      reason={employee ? "会社の給与と副業を、まとめて申告する人に。" : "はじめて自分で帳簿をつける人に。"}
+      reason="はじめて自分で帳簿をつける人に。"
       points={["銀行やカードの明細を自動で取り込む", "青色申告の決算書まで作れる", "e-Taxでの申告に対応"]}
       more={candidates.filter((item) => item.ad !== main)}
       bar={bar}
